@@ -224,18 +224,6 @@ export const topOfMind = {
 
 /* ---------- Journal ---------- */
 
-export const posts = [
-  {
-    tag: 'Agents',
-    title: 'Five agents, one pipeline: streaming progress with SSE',
-    cover: 'code',
-    featured: true,
-  },
-  { tag: 'Career', title: 'What a forward deployed engineer actually does', cover: 'word' },
-  { tag: 'Data', title: 'From Modbus to Airflow: lessons from industrial data', cover: 'flow' },
-] as const
-
-export const journalTopics = ['Agents', 'Career', 'Data', 'Forward deployed work']
 
 /* ---------- Contact ---------- */
 
