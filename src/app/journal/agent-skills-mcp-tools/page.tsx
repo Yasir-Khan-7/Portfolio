@@ -91,14 +91,6 @@ const TOC = [
   ['faq', 'FAQ'],
 ]
 
-const SOURCES = [
-  ['https://claude.com/blog/extending-claude-capabilities-with-skills-mcp-servers', "Extending Claude's capabilities with skills and MCP servers", 'Claude blog'],
-  ['https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices', 'Skill authoring best practices', 'Claude docs'],
-  ['https://modelcontextprotocol.io/extensions/skills/overview', 'Skills extension for MCP, SEP-2640', 'modelcontextprotocol.io'],
-  ['https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/', 'MCP Apps are live', 'MCP blog, 26 January 2026'],
-  ['https://agentskills.io/specification', 'Agent Skills specification', 'agentskills.io'],
-]
-
 const css = (v: Record<string, string | number>) => v as React.CSSProperties
 const ext = { target: '_blank', rel: 'noopener noreferrer' }
 
@@ -327,23 +319,6 @@ export default function AgentSkillsPost() {
             </details>
           ))}
         </div>
-      </section>
-
-      <section className="wrap sk-src" aria-labelledby="src-title">
-        <h2 id="src-title" className="mono">
-          Sources
-        </h2>
-        <ul>
-          {SOURCES.map(([href, title, where]) => (
-            <li key={href}>
-              <a href={href} {...ext}>
-                {title}
-              </a>{' '}
-              ({where})
-            </li>
-          ))}
-        </ul>
-        <p className="jp-note">Icons: Lucide, open-source (ISC licence).</p>
       </section>
 
       <section className="wrap section-tight" aria-labelledby="jp-cta-title">

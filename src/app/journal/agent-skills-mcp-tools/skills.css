@@ -775,27 +775,6 @@
   border-color: var(--j-blue);
 }
 
-/* ---------- Sources ---------- */
-.sk-src {
-  padding-block: clamp(32px, 5vw, 56px) 0;
-  font-size: 15px;
-  color: var(--j-mute);
-}
-.sk-src h2 {
-  margin-bottom: 12px;
-}
-.sk-src ul {
-  display: grid;
-  gap: 6px;
-  padding-left: 18px;
-  list-style: disc;
-}
-.sk-src a {
-  color: var(--j-ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 @media (max-width: 820px) {
   .sk-flow {
     grid-template-columns: minmax(0, 1fr);
