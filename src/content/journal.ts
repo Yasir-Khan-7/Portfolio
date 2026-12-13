@@ -2,7 +2,8 @@
 export type JournalPost = {
   tag: string
   title: string
-  cover?: 'template' | 'skill'
+  /** Pixel size of public/images/journal/<slug>.webp, a capture of the post's opening figure. */
+  cover?: { width: number; height: number }
   slug?: string
   description?: string
   published?: string // ISO date
@@ -13,7 +14,7 @@ export const journalPosts: JournalPost[] = [
   {
     tag: 'Agent Skills',
     title: 'How to write skills that make your tools work together',
-    cover: 'skill',
+    cover: { width: 1712, height: 876 },
     slug: 'agent-skills-mcp-tools',
     description:
       'A practical guide to agent skills: write a SKILL.md that runs your MCP tools in the right order, ship it with the server, and show results as cards people can check before anything is sent.',
@@ -23,7 +24,7 @@ export const journalPosts: JournalPost[] = [
   {
     tag: 'MCP',
     title: 'How I built one MCP server that became the template for the next five',
-    cover: 'template',
+    cover: { width: 1712, height: 812 },
     slug: 'mcp-server-template',
     description:
       'A practical MCP server template: split the shared core from the tools, test it until you trust it, then reuse it. The structure that made servers two to six quick to build.',
@@ -34,7 +35,7 @@ export const journalPosts: JournalPost[] = [
   { tag: 'Career', title: 'What a forward deployed engineer actually does' },
 ]
 
-type Published = JournalPost & { slug: string }
+type Published = JournalPost & { slug: string; cover: { width: number; height: number } }
 
 export const publishedPosts = journalPosts.filter((p): p is Published => Boolean(p.slug))
 export const upcomingPosts = journalPosts.filter((p) => !p.slug)

@@ -1,8 +1,8 @@
 import { CtaBand } from '@/components/site/CtaBand'
 import Link from 'next/link'
 import { ArrowUpRight } from '@/components/site/icons'
-import { formatPostDate, journalTopics, publishedPosts, upcomingPosts, type JournalPost } from '@/content/journal'
-import { pageMeta } from '@/lib/site'
+import { formatPostDate, journalTopics, publishedPosts, upcomingPosts } from '@/content/journal'
+import { asset, pageMeta } from '@/lib/site'
 import { Crumbs } from '@/components/seo/Crumbs'
 import './post.css'
 
@@ -13,32 +13,6 @@ export const metadata = pageMeta({
   keywords: ['MCP server blog', 'agent skills', 'AI engineering blog', 'AI agents', 'forward deployed engineer', 'Model Context Protocol'],
   path: '/journal',
 })
-
-function Cover({ kind }: { kind: JournalPost['cover'] }) {
-  if (kind === 'skill')
-    return (
-      <div className="post-tpl post-tpl--in" aria-hidden="true">
-        <div className="post-tpl__row">
-          {['Notes', 'CRM', 'Calendar', 'Email'].map((t) => (
-            <span key={t}>{t}</span>
-          ))}
-        </div>
-        <i className="post-tpl__wire" />
-        <span className="post-tpl__top">One skill</span>
-      </div>
-    )
-  return (
-    <div className="post-tpl" aria-hidden="true">
-      <span className="post-tpl__top">The template</span>
-      <i className="post-tpl__wire" />
-      <div className="post-tpl__row">
-        {[2, 3, 4, 5, 6].map((n) => (
-          <span key={n}>MCP {n}</span>
-        ))}
-      </div>
-    </div>
-  )
-}
 
 export default function JournalPage() {
   return (
@@ -59,7 +33,14 @@ export default function JournalPage() {
       <section className="wrap posts" aria-label="Posts">
         {publishedPosts.map((p, i) => (
           <article key={p.slug} className={`post post--featured post--live ${i === 0 ? 'tone-ink' : 'tone-white'}`} data-reveal>
-            <Cover kind={p.cover} />
+            <img
+              className="post__cover"
+              src={asset(`/images/journal/${p.slug}.webp`)}
+              alt=""
+              width={p.cover.width}
+              height={p.cover.height}
+              loading={i === 0 ? 'eager' : 'lazy'}
+            />
             <div>
               <p className="tag-row">
                 <span className="tag">{p.tag}</span>
