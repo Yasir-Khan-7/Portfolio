@@ -1015,29 +1015,6 @@
   border-radius: var(--r-block);
   padding: clamp(28px, 5vw, 72px) clamp(24px, 3.4vw, 40px);
 }
-.post-code {
-  padding: 26px;
-  border-radius: 20px;
-  background: #1b1b1b;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-.post-code .term__dots i {
-  width: 9px;
-  height: 9px;
-}
-.post-code .term__dots {
-  gap: 7px;
-  margin-bottom: 20px;
-}
-.post-code pre {
-  margin: 0;
-  font-family: var(--f-mono);
-  font-size: clamp(13px, 1.2vw, 15px);
-  line-height: 1.9;
-  color: var(--white);
-  white-space: pre;
-  overflow-x: auto;
-}
 .post .tag-row {
   margin-bottom: 18px;
 }
@@ -1053,18 +1030,6 @@
 .post__title--lg {
   font-size: clamp(30px, 3.4vw, 44px);
   margin: 0 0 18px;
-}
-.post-word {
-  font-weight: 800;
-  font-size: clamp(80px, 9vw, 120px);
-  letter-spacing: -0.06em;
-  margin: 32px 0;
-}
-.post-flow {
-  font-size: clamp(16px, 1.6vw, 20px);
-  text-transform: none;
-  letter-spacing: 0;
-  margin: 56px 0;
 }
 .topics {
   display: flex;

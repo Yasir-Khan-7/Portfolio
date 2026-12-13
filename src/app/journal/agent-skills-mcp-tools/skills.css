@@ -1,0 +1,845 @@
+/* Figures for the agent skills post. Builds on post.css (.jp, --j-* tokens, jp-card, jp-canvas).
+   Every class is prefixed sk- and only uses the site's own colours. */
+.jp .sk-i {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.jp button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.jp .jp-fig h3,
+.jp .sk-flow h3 {
+  font-family: var(--f-body);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.3;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.sk-cq {
+  container-type: inline-size;
+}
+.sk-ico {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgb(10 10 10 / 0.08);
+}
+.sk-ico--sm {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+.sk-ico--sm .sk-i {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- Hero flow ---------- */
+.sk-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) minmax(0, 1.1fr);
+  gap: clamp(40px, 7vw, 110px);
+  align-items: center;
+  position: relative;
+}
+.sk-wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.sk-wire {
+  fill: none;
+  stroke: var(--j-blue);
+  stroke-width: 2;
+  stroke-dasharray: 7 9;
+  animation: sk-flow 1.1s linear infinite;
+}
+.sk-wire--out {
+  stroke: var(--j-ink);
+  opacity: 0.45;
+}
+@keyframes sk-flow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+.sk-tools,
+.sk-outs {
+  display: grid;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+.sk-outs {
+  gap: 14px;
+}
+.sk-tool {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.sk-skill {
+  position: relative;
+  z-index: 1;
+  padding: clamp(16px, 2vw, 22px);
+  background: var(--j-sky);
+  border-color: color-mix(in srgb, var(--j-blue) 30%, var(--j-line));
+}
+.sk-skill__head {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.sk-orb {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--j-ink);
+  color: var(--white);
+}
+.sk-orb::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 2px solid var(--j-blue);
+  opacity: 0;
+  animation: sk-ring 2.2s ease-out infinite;
+}
+@keyframes sk-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+.sk-orb .sk-i {
+  width: 24px;
+  height: 24px;
+}
+.sk-skill__head b {
+  display: block;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(18px, 2vw, 23px);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.sk-skill__head small {
+  font-size: 14px;
+  color: var(--j-mute);
+}
+.sk-does {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+}
+.sk-does span {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--j-card);
+  border: 1px solid var(--j-line);
+}
+.sk-does .sk-i,
+.sk-act .sk-i {
+  width: 16px;
+  height: 16px;
+  color: var(--j-blue);
+}
+.sk-out {
+  padding: 14px;
+}
+.sk-out--mail {
+  background: var(--j-sand);
+}
+.sk-act {
+  font-size: 14px;
+  margin-top: 8px;
+}
+.sk-act li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 0;
+}
+.sk-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+.sk-slots span {
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid rgb(10 10 10 / 0.16);
+  background: var(--j-card);
+}
+.sk-slots .is-on {
+  background: var(--j-ink);
+  border-color: var(--j-ink);
+  color: var(--white);
+}
+.sk-sendb {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: var(--r-pill);
+  background: var(--j-ink);
+  color: var(--white);
+}
+.sk-sendb .sk-i {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- Shared: switch, callouts ---------- */
+.sk-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 4px;
+  margin-bottom: 16px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--j-line);
+  background: var(--bg);
+}
+.sk-seg button {
+  border: 0;
+  background: none;
+  padding: 8px 16px;
+  min-height: 40px;
+  border-radius: var(--r-pill);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+.sk-seg button:hover {
+  background: rgb(10 10 10 / 0.06);
+}
+.sk-seg button[aria-pressed='true'] {
+  background: var(--j-ink);
+  color: var(--white);
+}
+.sk-verdict {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.sk-verdict.is-bad {
+  background: var(--j-peach);
+}
+.sk-verdict.is-good {
+  background: var(--j-mint);
+}
+.sk-key {
+  margin-top: 22px !important;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--j-sand);
+  font-weight: 500;
+  max-width: 54ch;
+}
+.jp-txt a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Step 1 ---------- */
+.sk-logbox {
+  padding: 6px 16px 10px;
+}
+.sk-ask {
+  font-size: 14px;
+  color: var(--j-mute);
+  margin: 10px 0 2px;
+}
+.sk-log li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-top: 1px dashed var(--j-line);
+  font-size: 15px;
+  line-height: 1.4;
+  animation: sk-slide 0.35s both;
+  animation-delay: calc(var(--i) * 0.1s);
+}
+.sk-log li:first-child {
+  border-top: 0;
+}
+.sk-log small {
+  display: block;
+  color: var(--j-mute);
+  font-size: 13px;
+}
+@keyframes sk-slide {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+}
+
+/* ---------- Step 2 ---------- */
+.sk-anat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 12px;
+}
+.sk-tree {
+  padding: 8px;
+  align-self: start;
+}
+.sk-tree button,
+.sk-dir {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  padding: 8px 10px;
+  font-family: var(--f-mono);
+  font-size: 13px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.sk-tree button {
+  border: 1px solid transparent;
+  background: none;
+  border-radius: 10px;
+  min-height: 42px;
+  transition: background-color 0.2s;
+}
+.sk-tree button:hover {
+  background: var(--bg);
+}
+.sk-tree .is-sub {
+  padding-left: 26px;
+}
+.sk-tree button[aria-pressed='true'] {
+  background: var(--j-sand);
+  border-color: rgb(10 10 10 / 0.16);
+}
+.sk-dir,
+.sk-tree .sk-i {
+  color: var(--j-mute);
+}
+.sk-peek {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--ink);
+  color: var(--white);
+}
+.sk-peek__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--on-ink-line);
+  font-size: 13px;
+  color: var(--on-ink-2);
+}
+.sk-peek__head b {
+  color: var(--blue);
+  font-weight: 500;
+}
+.sk-peek pre {
+  margin: 0;
+  padding: 14px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-height: 260px;
+}
+.sk-levels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.sk-lvl {
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--j-line);
+  background: var(--j-card);
+  font-size: 14px;
+  line-height: 1.35;
+  transition:
+    background-color 0.25s,
+    border-color 0.25s,
+    transform 0.25s;
+}
+.sk-lvl b {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--j-blue);
+  margin-bottom: 4px;
+}
+.sk-lvl small {
+  display: block;
+  color: var(--j-mute);
+  font-size: 13px;
+  margin-top: 4px;
+}
+.sk-lvl.is-on {
+  background: var(--j-sky);
+  border-color: var(--j-blue);
+  transform: translateY(-3px);
+}
+
+/* ---------- Step 3 ---------- */
+.sk-runbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.sk-runbar span {
+  font-size: 14px;
+  color: var(--j-mute);
+}
+.sk-run {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 46px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--j-ink);
+  color: var(--white) !important;
+  font-weight: 600;
+  transition: transform 0.25s var(--ease);
+}
+.sk-run:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+.sk-run:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.sk-run .sk-i {
+  width: 15px;
+  height: 15px;
+}
+.sk-track {
+  position: relative;
+  display: grid;
+  gap: 12px;
+}
+.sk-track::before {
+  content: '';
+  position: absolute;
+  left: 27px;
+  top: 20px;
+  bottom: 20px;
+  border-left: 2px dashed var(--j-wire);
+}
+.sk-track__fill {
+  position: absolute;
+  left: 26px;
+  top: 20px;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--j-blue);
+  transition: height 0.6s ease;
+}
+.sk-stp {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 14px 10px 8px;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  transition:
+    border-color 0.3s,
+    background-color 0.3s,
+    box-shadow 0.3s;
+}
+.sk-stp .sk-ico {
+  position: relative;
+  z-index: 1;
+}
+.sk-stp b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.sk-stp small {
+  color: var(--j-mute);
+  font-size: 13px;
+}
+.sk-stp__st {
+  font-size: 13px;
+  color: var(--j-mute);
+  white-space: nowrap;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--j-line);
+  background: var(--j-card);
+}
+.sk-stp.is-doing {
+  border-color: var(--j-blue);
+  background: var(--j-card);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--j-blue) 14%, transparent);
+}
+.sk-stp.is-done .sk-stp__st {
+  color: var(--j-ink);
+  background: var(--j-mint);
+  border-color: transparent;
+}
+
+/* ---------- Step 4 ---------- */
+.sk-ship {
+  display: grid;
+  gap: 12px;
+}
+.sk-ship .sk-verdict {
+  margin-top: 0;
+}
+.sk-twin {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.sk-box {
+  padding: 14px 16px;
+}
+.sk-box h3 {
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.sk-ver {
+  margin-left: auto;
+  font: 500 12.5px var(--f-mono);
+  color: var(--j-mute);
+}
+.sk-rows {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.sk-rows small {
+  font-size: 13px;
+  color: var(--j-mute);
+}
+.sk-rows code {
+  display: block;
+  font-size: 12.5px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--j-line);
+  overflow-wrap: anywhere;
+}
+.sk-rows code.is-skill {
+  background: var(--j-sky);
+  border-color: color-mix(in srgb, var(--j-blue) 35%, var(--j-line));
+}
+.sk-rows code.is-old {
+  text-decoration: line-through;
+  color: #b42318;
+  background: var(--j-peach);
+}
+
+/* ---------- Step 5 ---------- */
+.sk-plain {
+  padding: 16px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--j-mute);
+}
+.sk-mail {
+  overflow: hidden;
+}
+.sk-mail__head {
+  border-bottom: 1px solid var(--j-line);
+}
+.sk-mail__head div {
+  display: grid;
+  grid-template-columns: 4.5em minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  padding: 8px 14px;
+  font-size: 14px;
+  border-top: 1px solid var(--j-line);
+}
+.sk-mail__head div:first-child {
+  border-top: 0;
+  background: var(--j-sky);
+  font-weight: 600;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.sk-mail__head div:first-child span + span {
+  font-weight: 400;
+  color: var(--j-mute);
+}
+.sk-mail__head label {
+  color: var(--j-mute);
+}
+.sk-mail__head input {
+  font: 16px var(--f-body);
+  border: 0;
+  background: none;
+  color: var(--j-ink);
+  padding: 4px 0;
+  width: 100%;
+}
+.sk-mail__body {
+  padding: 12px 14px 14px;
+}
+.sk-mail__body textarea {
+  font: 16px/1.5 var(--f-body);
+  color: var(--j-ink);
+  background: var(--bg);
+  border: 1px solid var(--j-line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  resize: vertical;
+  min-height: 116px;
+  width: 100%;
+}
+.sk-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+.sk-pick label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  min-height: 42px;
+  border-radius: var(--r-pill);
+  border: 1px solid rgb(10 10 10 / 0.16);
+  background: var(--j-card);
+  font-size: 14px;
+  cursor: pointer;
+}
+.sk-pick input,
+.sk-rules input {
+  accent-color: var(--j-ink);
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.sk-pick label:has(input:checked) {
+  background: var(--j-sand);
+  border-color: var(--j-ink);
+}
+.sk-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.sk-acts button {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--r-pill);
+  border: 1px solid rgb(10 10 10 / 0.16);
+  background: var(--j-card);
+  font-weight: 600;
+}
+.sk-acts .is-ok {
+  background: var(--j-ink);
+  border-color: var(--j-ink);
+  color: var(--white);
+}
+.sk-acts span {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--j-blue);
+}
+
+/* ---------- Step 6 ---------- */
+.sk-score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 14px;
+}
+.sk-score b {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.sk-meter {
+  flex: 1 1 160px;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+}
+.sk-meter i {
+  height: 12px;
+  border-radius: 4px;
+  border: 1px solid var(--j-wire);
+  background: var(--j-card);
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.sk-meter .is-on {
+  background: var(--j-blue);
+  border-color: var(--j-blue);
+}
+.sk-score span {
+  flex-basis: 100%;
+  font-size: 14px;
+  color: var(--j-mute);
+}
+.sk-rules {
+  display: grid;
+  gap: 6px;
+}
+.sk-rules label {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--j-line);
+  background: var(--j-card);
+  font-size: 15px;
+  line-height: 1.45;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.sk-rules input {
+  margin-top: 3px;
+}
+.sk-rules label:hover {
+  border-color: var(--j-ink);
+}
+.sk-rules label:has(input:checked) {
+  background: var(--j-sky);
+  border-color: var(--j-blue);
+}
+
+/* ---------- Sources ---------- */
+.sk-src {
+  padding-block: clamp(32px, 5vw, 56px) 0;
+  font-size: 15px;
+  color: var(--j-mute);
+}
+.sk-src h2 {
+  margin-bottom: 12px;
+}
+.sk-src ul {
+  display: grid;
+  gap: 6px;
+  padding-left: 18px;
+  list-style: disc;
+}
+.sk-src a {
+  color: var(--j-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 820px) {
+  .sk-flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+  .sk-tools {
+    grid-template-columns: repeat(auto-fit, minmax(8.4em, 1fr));
+  }
+}
+@container (max-width: 640px) {
+  .sk-anat {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sk-peek pre {
+    min-height: 0;
+  }
+}
+@container (max-width: 470px) {
+  .sk-levels,
+  .sk-twin {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sk-peek pre {
+    min-height: 0;
+  }
+}
+@media (max-width: 520px) {
+  .sk-seg {
+    display: flex;
+    flex-wrap: nowrap;
+  }
+  .sk-seg button {
+    flex: 1 1 0;
+    padding: 8px 6px;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+}
+@media (max-width: 420px) {
+  .sk-stp {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .sk-stp__st {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

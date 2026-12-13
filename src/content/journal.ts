@@ -1,8 +1,8 @@
-/** Journal posts. A post with a `slug` is published and has its own page under /journal. */
+/** Journal posts, newest first. A post with a `slug` is published and has its own page under /journal. */
 export type JournalPost = {
   tag: string
   title: string
-  cover: 'template' | 'code' | 'word'
+  cover?: 'template' | 'skill'
   slug?: string
   description?: string
   published?: string // ISO date
@@ -10,6 +10,16 @@ export type JournalPost = {
 }
 
 export const journalPosts: JournalPost[] = [
+  {
+    tag: 'Agent Skills',
+    title: 'How to write skills that make your tools work together',
+    cover: 'skill',
+    slug: 'agent-skills-mcp-tools',
+    description:
+      'A practical guide to agent skills: write a SKILL.md that runs your MCP tools in the right order, ship it with the server, and show results as cards people can check before anything is sent.',
+    published: '2026-12-13',
+    readTime: '6 min read',
+  },
   {
     tag: 'MCP',
     title: 'How I built one MCP server that became the template for the next five',
@@ -20,10 +30,17 @@ export const journalPosts: JournalPost[] = [
     published: '2026-12-03',
     readTime: '7 min read',
   },
-  { tag: 'Agents', title: 'Five agents, one pipeline: streaming progress with SSE', cover: 'code' },
-  { tag: 'Career', title: 'What a forward deployed engineer actually does', cover: 'word' },
+  { tag: 'Agents', title: 'Five agents, one pipeline: streaming progress with SSE' },
+  { tag: 'Career', title: 'What a forward deployed engineer actually does' },
 ]
 
-export const publishedPosts = journalPosts.filter((p): p is JournalPost & { slug: string } => Boolean(p.slug))
+type Published = JournalPost & { slug: string }
 
-export const journalTopics = ['MCP', 'Agents', 'Career', 'Forward deployed work']
+export const publishedPosts = journalPosts.filter((p): p is Published => Boolean(p.slug))
+export const upcomingPosts = journalPosts.filter((p) => !p.slug)
+
+/** '2026-12-13' to '13 December 2026', without depending on the build machine's time zone. */
+export const formatPostDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+
+export const journalTopics = ['MCP', 'Agent Skills', 'Agents', 'Career', 'Forward deployed work']

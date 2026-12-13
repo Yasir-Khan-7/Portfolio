@@ -1,57 +1,46 @@
 import { CtaBand } from '@/components/site/CtaBand'
 import Link from 'next/link'
 import { ArrowUpRight } from '@/components/site/icons'
-import { journalPosts, journalTopics, type JournalPost } from '@/content/journal'
+import { formatPostDate, journalTopics, publishedPosts, upcomingPosts, type JournalPost } from '@/content/journal'
 import { pageMeta } from '@/lib/site'
 import { Crumbs } from '@/components/seo/Crumbs'
 import './post.css'
 
 export const metadata = pageMeta({
-  title: 'Journal: Notes on MCP, AI Agents and Forward Deployed Work',
+  title: 'Journal: Notes on MCP, Agent Skills and Forward Deployed Work',
   description:
-    'Practical write-ups from real builds: MCP servers, AI agents and forward deployed engineering. Start with how one MCP server became the template for the next five.',
-  keywords: ['MCP server blog', 'AI engineering blog', 'AI agents', 'forward deployed engineer', 'Model Context Protocol'],
+    'Practical write-ups from real builds: MCP servers, agent skills, AI agents and forward deployed engineering. Guides you can read in a few minutes and use the same day.',
+  keywords: ['MCP server blog', 'agent skills', 'AI engineering blog', 'AI agents', 'forward deployed engineer', 'Model Context Protocol'],
   path: '/journal',
 })
 
 function Cover({ kind }: { kind: JournalPost['cover'] }) {
-  if (kind === 'template')
+  if (kind === 'skill')
     return (
-      <div className="post-tpl" aria-hidden="true">
-        <span className="post-tpl__top">The template</span>
-        <i className="post-tpl__wire" />
+      <div className="post-tpl post-tpl--in" aria-hidden="true">
         <div className="post-tpl__row">
-          {[2, 3, 4, 5, 6].map((n) => (
-            <span key={n}>MCP {n}</span>
+          {['Notes', 'CRM', 'Calendar', 'Email'].map((t) => (
+            <span key={t}>{t}</span>
           ))}
         </div>
-      </div>
-    )
-  if (kind === 'code')
-    return (
-      <div className="post-code" aria-hidden="true">
-        <p className="term__dots">
-          <i />
-          <i />
-          <i />
-        </p>
-        <pre>
-          <span className="t-dim"># agents.py</span>
-          {'\n'}for agent in crew:{'\n'}
-          {'    '}
-          <span className="t-b">yield sse(&quot;progress&quot;, agent)</span>
-        </pre>
+        <i className="post-tpl__wire" />
+        <span className="post-tpl__top">One skill</span>
       </div>
     )
   return (
-    <p className="h-display post-word" aria-hidden="true">
-      FDE
-    </p>
+    <div className="post-tpl" aria-hidden="true">
+      <span className="post-tpl__top">The template</span>
+      <i className="post-tpl__wire" />
+      <div className="post-tpl__row">
+        {[2, 3, 4, 5, 6].map((n) => (
+          <span key={n}>MCP {n}</span>
+        ))}
+      </div>
+    </div>
   )
 }
 
 export default function JournalPage() {
-  const [featured, ...rest] = journalPosts
   return (
     <>
       <section className="wrap page-hero" aria-labelledby="journal-title">
@@ -63,39 +52,54 @@ export default function JournalPage() {
           <em className="accent-serif">workbench.</em>
         </h1>
         <p className="lede rise" style={{ ['--i' as string]: 2 }}>
-          Practical write-ups from real builds: MCP servers, AI agents and forward deployed work.
+          Practical write-ups from real builds: MCP servers, agent skills and forward deployed work.
         </p>
       </section>
 
       <section className="wrap posts" aria-label="Posts">
-        <article className="post post--featured post--live tone-ink" data-reveal>
-          <Cover kind={featured.cover} />
-          <div>
-            <p className="tag-row">
-              <span className="tag">{featured.tag}</span>
-              <span className="tag tag--fill">New</span>
-            </p>
-            <h2 className="h-display post__title post__title--lg">
-              <Link href={`/journal/${featured.slug}`} className="post__link">
-                {featured.title}
-              </Link>
-            </h2>
-            <p className="on-ink-2 post__read">
-              Read the post · {featured.readTime} <ArrowUpRight />
-            </p>
-          </div>
-        </article>
-        {rest.map((p, i) => (
-          <article key={p.title} className={`post ${i === 0 ? 'tone-white' : 'tone-green'}`} data-reveal>
-            <p className="tag-row">
-              <span className="tag">{p.tag}</span>
-              <span className={`tag ${i === 0 ? 'tag--fill' : 'tag--ink'}`}>Coming soon</span>
-            </p>
+        {publishedPosts.map((p, i) => (
+          <article key={p.slug} className={`post post--featured post--live ${i === 0 ? 'tone-ink' : 'tone-white'}`} data-reveal>
             <Cover kind={p.cover} />
-            <h2 className="h-display post__title">{p.title}</h2>
+            <div>
+              <p className="tag-row">
+                <span className="tag">{p.tag}</span>
+                {i === 0 && <span className="tag tag--fill">New</span>}
+              </p>
+              <h2 className="h-display post__title post__title--lg">
+                <Link href={`/journal/${p.slug}`} className="post__link">
+                  {p.title}
+                </Link>
+              </h2>
+              <p className="post__desc">{p.description}</p>
+              <p className="post__foot" aria-hidden="true">
+                <span className="post__btn">
+                  Read the post <ArrowUpRight />
+                </span>
+                <span className="post__meta">
+                  {formatPostDate(p.published!)} · {p.readTime}
+                </span>
+              </p>
+            </div>
           </article>
         ))}
       </section>
+
+      {upcomingPosts.length > 0 && (
+        <section className="wrap section-tight" aria-labelledby="next-title">
+          <h2 id="next-title" className="mono muted post-next__title">
+            Coming up
+          </h2>
+          <ul className="post-next">
+            {upcomingPosts.map((p) => (
+              <li key={p.title}>
+                <span className="tag">{p.tag}</span>
+                <span className="post-next__name">{p.title}</span>
+                <span className="post-next__soon">Not published yet</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="wrap section-tight" aria-labelledby="topics-title">
         <div className="topics">
