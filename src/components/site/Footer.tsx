@@ -16,7 +16,6 @@ const homeSections = [
 const projectLinks = [
   { href: '/work', label: 'Client launches' },
   { href: '/work?tab=personal', label: 'Personal projects' },
-  { href: '/work/top-of-mind', label: 'Top of Mind case study' },
 ]
 
 export function Footer() {

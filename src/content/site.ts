@@ -183,45 +183,6 @@ export const testimonials = [
   },
 ] as const
 
-/* ---------- Case study ---------- */
-
-export const topOfMind = {
-  breadcrumb: 'Case study · Top of Mind · Belgium',
-  headline: 'Agentic capture for',
-  accent: 'voice, text and photos.',
-  lede: 'Agent workflows that pull contacts, tasks and relationship context out of raw inputs, on iOS and Android.',
-  meta: [
-    { k: 'Client', v: 'Top of Mind' },
-    { k: 'Role', v: 'AI Software Engineer (Freelance)' },
-    { k: 'Year', v: '2026' },
-    { k: 'Stack', v: 'React Native · Supabase · OpenAI Codex' },
-  ],
-  inputs: ['Voice note', 'Text message', 'Photo'],
-  outputs: ['Contacts', 'Tasks', 'Relationship context'],
-  // REPO (Top of Mind experience bullets, verbatim)
-  built: [
-    {
-      title: 'Agent workflows',
-      body: 'Built AI-driven agent workflows using OpenAI Codex that automatically extract contacts, tasks, and relationship context from voice, text, and photo inputs.',
-    },
-    {
-      title: 'Extraction pipelines',
-      body: 'Designed and tuned prompt logic for custom edge functions and Supabase-backed extraction pipelines, turning raw capture inputs into structured actionables with minimal user friction.',
-    },
-    {
-      title: 'Cross-platform mobile',
-      body: 'Developed cross-platform mobile (iOS and Android) features using React Native and Codex, integrating AI inference into mobile and backend flows to deliver a seamless agentic capture experience with reduced manual data entry.',
-    },
-  ],
-  glance: [
-    { k: 'Inputs', v: 'Voice · Text · Photo', tone: 'white' },
-    { k: 'Outputs', v: 'Contacts · Tasks · Context', tone: 'blue' },
-    { k: 'Platforms', v: 'iOS · Android', tone: 'green' },
-  ],
-  // TODO(yasir): there is no Dataventiv case study page yet; the link is shown as "coming soon".
-  next: { client: 'Dataventiv', title: 'From Modbus simulator to full data pipeline' },
-}
-
 /* ---------- Journal ---------- */
 
 
@@ -235,7 +196,7 @@ export const brief = {
     "Pick what fits and I'll draft the message for you. I'm currently available for freelance work and open to new opportunities.",
 }
 
-/* ---------- Success stories (REPO: home.ts stats + stories) ---------- */
+/* ---------- Success stories (REPO: home.ts stats) ---------- */
 
 // Figures from the Sideline Technologies experience entry.
 export const stats = {
@@ -247,34 +208,6 @@ export const stats = {
   ],
   people: { value: '5+', label: 'teammates coached in prompt engineering and AI workflows.' },
 }
-
-export const stories = [
-  {
-    id: 'top-of-mind',
-    meta: 'Top of Mind · Belgium',
-    logo: '/images/experience/top_of_mind_logo.webp',
-    title: 'Agentic capture for voice, text and photos',
-    summary:
-      'Agent workflows that pull contacts, tasks and relationship context out of raw inputs, on iOS and Android.',
-    details: [
-      'Built AI-driven agent workflows using OpenAI Codex that automatically extract contacts, tasks, and relationship context from voice, text, and photo inputs.',
-      'Designed and tuned prompt logic for custom edge functions and Supabase-backed extraction pipelines, turning raw capture inputs into structured actionables with minimal user friction.',
-      'Developed cross-platform mobile (iOS and Android) features using React Native and Codex, integrating AI inference into mobile and backend flows to deliver a seamless agentic capture experience with reduced manual data entry.',
-    ],
-    caseStudy: '/work/top-of-mind',
-  },
-  {
-    id: 'dataventiv',
-    meta: 'Dataventiv · Industrial data',
-    logo: '/images/experience/dataventiv_logo.png',
-    title: 'From Modbus simulator to full data pipeline',
-    summary: 'A Python device simulator that grew into Spark, Kafka and Airflow pipelines.',
-    details: [
-      'Built comprehensive data collection and monitoring systems for industrial clients, progressing from simulation development to full data engineering pipeline implementation.',
-    ],
-    caseStudy: null as string | null,
-  },
-]
 
 /** Avatar for each testimonial: a logo, or an initial. */
 export const reviewMarks: Record<string, { logo?: string; initial?: string }> = {

@@ -1,4 +1,4 @@
-import { about, aiTools, brief, career, homeAbout, hero, links, person, processSteps, services, stats, testimonials, topOfMind } from '@/content/site'
+import { about, aiTools, brief, career, homeAbout, hero, links, person, processSteps, services, stats, testimonials } from '@/content/site'
 import { categoryLabels, clients, personalProjects } from '@/content/projects'
 import { publishedPosts } from '@/content/journal'
 
@@ -22,7 +22,6 @@ export const knowledge: string = [
   `SERVICES (page ${SITE}/services):\n${services.map((s) => `- ${s.title}: ${s.body} (${s.tags.join(', ')})`).join('\n')}`,
   `HOW AN ENGAGEMENT RUNS:\n${processSteps.map((s) => `${s.n}. ${s.title}: ${s.body}`).join('\n')}`,
   `CLIENT WORK (page ${SITE}/work):\n${clients.map((c) => `- ${c.name} (${c.where}): ${c.description} Stack: ${c.tags.join(', ')}.`).join('\n')}`,
-  `CASE STUDY, TOP OF MIND (page ${SITE}/work/top-of-mind): ${topOfMind.lede} ${topOfMind.meta.map((m) => `${m.k}: ${m.v}`).join('. ')}. ${topOfMind.built.map((b) => b.body).join(' ')}`,
   `RESULTS AT ${stats.source.toUpperCase()} (${stats.region}): ${stats.rings.map((r) => `${r.prefix}${r.value}${r.suffix} ${r.label}`).join('; ')}; ${stats.people.value} ${stats.people.label}`,
   `PERSONAL PROJECTS (page ${SITE}/work?tab=personal):\n${personalProjects
     .map((p) => `- ${p.title} [${categoryLabels[p.category]}]: ${plain(p.description)}. Stack: ${p.stack.join(', ')}.${p.live ? ` Live: ${p.live}` : ''}${p.github ? ` Code: ${p.github}` : ''}`)

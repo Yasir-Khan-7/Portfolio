@@ -11,7 +11,6 @@ const pages: { path: string; priority: number; changeFrequency: 'weekly' | 'mont
   { path: '/', priority: 1, changeFrequency: 'weekly' },
   { path: '/work', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/services', priority: 0.9, changeFrequency: 'monthly' },
-  { path: '/work/top-of-mind', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/journal', priority: 0.8, changeFrequency: 'weekly' },
   ...publishedPosts.map((p) => ({ path: `/journal/${p.slug}`, priority: 0.8, changeFrequency: 'monthly' as const })),
   { path: '/about', priority: 0.7, changeFrequency: 'monthly' },
