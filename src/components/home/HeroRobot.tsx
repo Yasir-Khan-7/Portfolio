@@ -8,8 +8,8 @@ import { asset } from '@/lib/site'
  * says hello for a few seconds, and can be dragged to turn in any direction.
  * The greeting arrives word by word and is also spoken with the browser's own
  * speech voice. Browsers only allow sound after the visitor has clicked or
- * tapped, so the voice plays on load where that is allowed, on the first click
- * while the greeting is up, and whenever the robot itself is clicked.
+ * tapped, so the voice plays on load where that is allowed, otherwise on the first click
+ * while the greeting is up or on the robot. It is spoken once per visit only.
  *
  * three.js is loaded only in the browser and only when this component mounts,
  * so it stays out of the first page load. The page keeps scrolling normally:
@@ -18,6 +18,17 @@ import { asset } from '@/lib/site'
  * Model: "Cute Home Robot" by Yandrack, CC BY 4.0 (credited in the small info tip).
  */
 const GREETING = 'Hi, welcome! Glad you stopped by.'
+
+/** The most natural English voice this device offers; the default one is often robotic. */
+const VOICES = [/natural|neural/i, /^Google US English$/, /^Samantha/, /^Ava/, /^Allison/, /^Google UK English Female$/, /^Karen/, /^Microsoft (Aria|Jenny|Zira)/]
+function pickVoice(all: SpeechSynthesisVoice[]) {
+  const english = all.filter((v) => v.lang.toLowerCase().startsWith('en'))
+  for (const want of VOICES) {
+    const hit = english.find((v) => want.test(v.name) && v.lang.toLowerCase().startsWith('en-us')) ?? english.find((v) => want.test(v.name))
+    if (hit) return hit
+  }
+  return english.find((v) => v.lang.toLowerCase().startsWith('en-us')) ?? english[0]
+}
 
 export function HeroRobot() {
   const holder = useRef<HTMLDivElement>(null)
@@ -45,7 +56,7 @@ export function HeroRobot() {
         renderer.toneMapping = THREE.ACESFilmicToneMapping
         const canvas = renderer.domElement
         canvas.setAttribute('role', 'img')
-        canvas.setAttribute('aria-label', 'Animated 3D model of a small friendly robot. Drag to rotate it, click to hear it say hello.')
+        canvas.setAttribute('aria-label', 'Animated 3D model of a small friendly robot. Drag to rotate it.')
         el.appendChild(canvas)
 
         const scene = new THREE.Scene()
@@ -136,21 +147,39 @@ export function HeroRobot() {
         let showing = false
         let spoken = false
         let bye = 0
+        // Spoken once per visit, never again: not on scroll, not on later clicks.
+        const heard = () => {
+          try {
+            return sessionStorage.getItem('robot-hello') === '1'
+          } catch {
+            return spoken
+          }
+        }
         const speak = () => {
           try {
             const voice = window.speechSynthesis
-            if (!voice) return
+            if (!voice || spoken || heard()) return
             voice.cancel()
             const line = new SpeechSynthesisUtterance(GREETING)
             line.lang = 'en-US'
-            line.pitch = 1.5
-            line.rate = 1.02
-            line.onstart = () => (spoken = true)
+            const best = pickVoice(voice.getVoices())
+            if (best) line.voice = best
+            line.pitch = 1.08
+            line.rate = 0.98
+            line.onstart = () => {
+              spoken = true
+              try {
+                sessionStorage.setItem('robot-hello', '1')
+              } catch {
+                // Private mode: the in-page flag above still holds.
+              }
+            }
             voice.speak(line)
           } catch {
             // No speech support: the written greeting is enough.
           }
         }
+        window.speechSynthesis?.getVoices() // start loading the voice list early
         const greet = () => {
           showing = true
           setRound((n) => n + 1)
@@ -162,7 +191,7 @@ export function HeroRobot() {
           }, 5600)
           speak()
         }
-        // A click on the robot (not a drag) makes it say hello again.
+        // Until the voice has been heard, a click on the robot (not a drag) plays the hello with sound.
         let downX = 0
         let downY = 0
         const down = (e: PointerEvent) => {
@@ -170,7 +199,7 @@ export function HeroRobot() {
           downY = e.clientY
         }
         const click = (e: MouseEvent) => {
-          if (Math.hypot(e.clientX - downX, e.clientY - downY) < 6) greet()
+          if (!spoken && !heard() && Math.hypot(e.clientX - downX, e.clientY - downY) < 6) greet()
         }
         canvas.addEventListener('pointerdown', down)
         canvas.addEventListener('click', click)
