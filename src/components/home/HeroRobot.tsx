@@ -6,6 +6,10 @@ import { asset } from '@/lib/site'
 /**
  * The 3D robot in the hero. It plays the animation that ships with the model,
  * says hello for a few seconds, and can be dragged to turn in any direction.
+ * The greeting arrives word by word and is also spoken with the browser's own
+ * speech voice. Browsers only allow sound after the visitor has clicked or
+ * tapped, so the voice plays on load where that is allowed, on the first click
+ * while the greeting is up, and whenever the robot itself is clicked.
  *
  * three.js is loaded only in the browser and only when this component mounts,
  * so it stays out of the first page load. The page keeps scrolling normally:
@@ -13,10 +17,13 @@ import { asset } from '@/lib/site'
  *
  * Model: "Cute Home Robot" by Yandrack, CC BY 4.0 (credited in the small info tip).
  */
+const GREETING = 'Hi, welcome! Glad you stopped by.'
+
 export function HeroRobot() {
   const holder = useRef<HTMLDivElement>(null)
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading')
   const [hello, setHello] = useState(false)
+  const [round, setRound] = useState(0)
 
   useEffect(() => {
     const el = holder.current
@@ -38,7 +45,7 @@ export function HeroRobot() {
         renderer.toneMapping = THREE.ACESFilmicToneMapping
         const canvas = renderer.domElement
         canvas.setAttribute('role', 'img')
-        canvas.setAttribute('aria-label', 'Animated 3D model of a small friendly robot. Drag to rotate it.')
+        canvas.setAttribute('aria-label', 'Animated 3D model of a small friendly robot. Drag to rotate it, click to hear it say hello.')
         el.appendChild(canvas)
 
         const scene = new THREE.Scene()
@@ -110,24 +117,83 @@ export function HeroRobot() {
           renderer.render(scene, camera)
           frame = visible ? requestAnimationFrame(tick) : 0
         }
+        // The first hello waits until the robot is actually on screen (on phones it sits below the text).
+        let hi = 0
+        let greeted = false
+        let sayHello = () => {}
         const watcher = new IntersectionObserver(([entry]) => {
           visible = entry.isIntersecting
+          if (entry.intersectionRatio >= 0.5 && !greeted) {
+            greeted = true
+            hi = window.setTimeout(() => sayHello(), 500)
+          }
           if (visible && !frame) {
             clock.getDelta() // drop the time spent off screen
             frame = requestAnimationFrame(tick)
           }
-        })
-        watcher.observe(el)
+        }, { threshold: [0, 0.5] })
+
+        let showing = false
+        let spoken = false
+        let bye = 0
+        const speak = () => {
+          try {
+            const voice = window.speechSynthesis
+            if (!voice) return
+            voice.cancel()
+            const line = new SpeechSynthesisUtterance(GREETING)
+            line.lang = 'en-US'
+            line.pitch = 1.5
+            line.rate = 1.02
+            line.onstart = () => (spoken = true)
+            voice.speak(line)
+          } catch {
+            // No speech support: the written greeting is enough.
+          }
+        }
+        const greet = () => {
+          showing = true
+          setRound((n) => n + 1)
+          setHello(true)
+          window.clearTimeout(bye)
+          bye = window.setTimeout(() => {
+            showing = false
+            setHello(false)
+          }, 5600)
+          speak()
+        }
+        // A click on the robot (not a drag) makes it say hello again.
+        let downX = 0
+        let downY = 0
+        const down = (e: PointerEvent) => {
+          downX = e.clientX
+          downY = e.clientY
+        }
+        const click = (e: MouseEvent) => {
+          if (Math.hypot(e.clientX - downX, e.clientY - downY) < 6) greet()
+        }
+        canvas.addEventListener('pointerdown', down)
+        canvas.addEventListener('click', click)
+        // If the browser held the voice back, the first click during the greeting releases it.
+        const unlock = (e: PointerEvent) => {
+          if (showing && !spoken && e.target !== canvas) speak()
+        }
+        window.addEventListener('pointerdown', unlock, { once: true })
 
         setState('ready')
-        setHello(true)
-        const bye = window.setTimeout(() => setHello(false), 5200)
+        sayHello = greet
+        watcher.observe(el)
 
         dispose = () => {
           cancelAnimationFrame(frame)
           watcher.disconnect()
           sizes.disconnect()
           window.clearTimeout(bye)
+          window.clearTimeout(hi)
+          window.removeEventListener('pointerdown', unlock)
+          canvas.removeEventListener('pointerdown', down)
+          canvas.removeEventListener('click', click)
+          window.speechSynthesis?.cancel()
           mixer.stopAllAction()
           controls.dispose()
           scene.traverse((o) => {
@@ -159,8 +225,8 @@ export function HeroRobot() {
   return (
     <div className="hero-3d" data-state={state}>
       <div ref={holder} className="hero-3d__stage" />
-      <p className="hero-3d__hello" data-show={hello} aria-hidden={!hello}>
-        Hi, welcome! <span>Glad you stopped by.</span>
+      <p key={round} className="hero-3d__hello" data-show={hello} aria-hidden={!hello}>
+        <b>Hi,</b> <b>welcome!</b> <span>Glad you stopped by.</span>
       </p>
       <details className="hero-3d__info">
         <summary aria-label="About this 3D model">i</summary>
