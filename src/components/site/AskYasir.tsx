@@ -47,6 +47,9 @@ export default function AskYasir() {
   const logRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const launcherRef = useRef<HTMLButtonElement>(null)
+  const rootRef = useRef<HTMLDivElement>(null)
+  // True when little height is left, for example while a phone keyboard is open.
+  const [short, setShort] = useState(false)
   const abort = useRef<AbortController | null>(null)
   // The robot moves on hover and while the empty panel is open, unless the visitor asked for less motion.
   const [hover, setHover] = useState(false)
@@ -64,7 +67,8 @@ export default function AskYasir() {
 
   useEffect(() => {
     if (!open) return
-    inputRef.current?.focus()
+    // On touch screens focusing would open the keyboard over the greeting, so wait for a tap.
+    if (!window.matchMedia('(pointer: coarse)').matches) inputRef.current?.focus()
     // Escape closes the panel wherever focus happens to be.
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -74,6 +78,31 @@ export default function AskYasir() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  // Keep the panel inside the part of the screen that is really visible. A phone
+  // keyboard covers the bottom of the page without resizing it, so the panel is
+  // lifted above the keyboard and sized to the space that is left.
+  useEffect(() => {
+    const vv = window.visualViewport
+    const root = rootRef.current
+    if (!open || !vv || !root) return
+    const fit = () => {
+      const lift = Math.max(0, window.innerHeight - vv.height - vv.offsetTop)
+      root.style.setProperty('--ask-h', `${Math.round(vv.height)}px`)
+      root.style.setProperty('--ask-lift', `${Math.round(lift)}px`)
+      setShort(vv.height < 560)
+    }
+    fit()
+    vv.addEventListener('resize', fit)
+    vv.addEventListener('scroll', fit)
+    return () => {
+      vv.removeEventListener('resize', fit)
+      vv.removeEventListener('scroll', fit)
+      root.style.removeProperty('--ask-h')
+      root.style.removeProperty('--ask-lift')
+      setShort(false)
+    }
   }, [open])
 
   useEffect(() => {
@@ -132,7 +161,7 @@ export default function AskYasir() {
   const thinking = busy && last?.role === 'assistant' && !last.content
 
   return (
-    <div className="ask" data-open={open}>
+    <div className="ask" ref={rootRef} data-open={open} data-short={short}>
       {open && (
         <section className="ask__panel" role="dialog" aria-label="Ask about Yasir">
           <header className="ask__head">
