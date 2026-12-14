@@ -10,7 +10,7 @@ import { asset } from '@/lib/site'
  * so it stays out of the first page load. The page keeps scrolling normally:
  * zoom is off, and on touch screens a vertical swipe still scrolls the page.
  *
- * Model: "Laptop Retro" by Roal06r, CC BY 4.0 (credited under the model).
+ * Model: "Laptop Retro" by Roal06r, CC BY 4.0 (credited in the small info tip).
  */
 export function HeroLaptop() {
   const holder = useRef<HTMLDivElement>(null)
@@ -150,16 +150,18 @@ export function HeroLaptop() {
     <div className="hero-3d" data-state={state}>
       <div ref={holder} className="hero-3d__stage" />
       {state === 'ready' && <p className="hero-3d__hint mono">Drag to rotate</p>}
-      <p className="hero-3d__credit">
-        Model:{' '}
-        <a href="https://sketchfab.com/3d-models/laptop-retro-571e419738a44d2e9221843bd788dc2b" target="_blank" rel="noreferrer">
-          Laptop Retro
-        </a>{' '}
-        by Roal06r,{' '}
-        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
-          CC BY 4.0
-        </a>
-      </p>
+      <details className="hero-3d__info">
+        <summary aria-label="About this 3D model">i</summary>
+        <p>
+          <a href="https://sketchfab.com/3d-models/laptop-retro-571e419738a44d2e9221843bd788dc2b" target="_blank" rel="noreferrer">
+            Laptop Retro
+          </a>{' '}
+          by Roal06r,{' '}
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
+            CC BY 4.0
+          </a>
+        </p>
+      </details>
     </div>
   )
 }

@@ -73,13 +73,10 @@
   aspect-ratio: 1 / 0.9;
   container-type: inline-size;
 }
-.hero-medal {
-  position: absolute;
-}
 /* 3D laptop: fills the art area, drag to rotate */
 .hero-3d {
   position: absolute;
-  inset: -4% -4% 6%;
+  inset: -4% -4% 0;
 }
 .hero-3d::before {
   content: '';
@@ -120,31 +117,46 @@
   font-size: max(11px, 2cqw);
   pointer-events: none;
 }
-.hero-3d__credit {
+.hero-3d__info {
   position: absolute;
   right: 5%;
-  bottom: -7%;
-  margin: 0;
-  font-size: 11px;
-  color: var(--muted, #6b6b6b);
+  bottom: 2%;
+  font-size: 12px;
+  color: var(--muted);
 }
-.hero-3d__credit a {
+.hero-3d__info summary {
+  list-style: none;
+  width: 24px;
+  height: 24px;
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  border-radius: 50%;
+  background: var(--white);
+  font-family: var(--f-mono);
+  font-style: italic;
+  cursor: pointer;
+}
+.hero-3d__info summary::-webkit-details-marker {
+  display: none;
+}
+.hero-3d__info p {
+  position: absolute;
+  right: 0;
+  bottom: 32px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 10px;
+  background: var(--white);
+  white-space: nowrap;
+  box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.35);
+}
+.hero-3d__info a {
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 2px;
-}
-.hero-medal {
-  left: 7%;
-  bottom: 6%;
-  z-index: 4;
-  padding: 1.8cqw 3.4cqw;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--white);
-  font-family: var(--f-mono);
-  font-size: 2.3cqw;
-  white-space: nowrap;
-  transform: rotate(-4deg);
 }
 
 /* ---------- Top of Mind link card ---------- */

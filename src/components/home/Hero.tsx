@@ -41,9 +41,6 @@ export function Hero() {
 
       <div className="hero__art">
         <HeroLaptop />
-        <p className="hero-medal rise" style={{ ['--i' as string]: 6 }}>
-          ★ {hero.medal}
-        </p>
       </div>
     </section>
   )
