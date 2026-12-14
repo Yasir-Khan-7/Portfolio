@@ -1,8 +1,7 @@
-'use client'
-
 import Link from 'next/link'
-import { useState } from 'react'
-import { stats, stories } from '@/content/site'
+import { ArrowUpRight } from '@/components/site/icons'
+import { formatPostDate, publishedPosts } from '@/content/journal'
+import { stats } from '@/content/site'
 import { asset } from '@/lib/site'
 
 function Ring({ value, children }: { value: number; children: React.ReactNode }) {
@@ -17,39 +16,7 @@ function Ring({ value, children }: { value: number; children: React.ReactNode })
   )
 }
 
-function Story({ s }: { s: (typeof stories)[number] }) {
-  const [open, setOpen] = useState(false)
-  const id = `story-${s.id}`
-  return (
-    <article className="story card--lift" data-reveal>
-      <p className="story__top">
-        <img src={asset(s.logo)} alt="" width={40} height={40} loading="lazy" />
-        <span className="mono">{s.meta}</span>
-      </p>
-      <h3 className="h-display story__title">{s.title}</h3>
-      <p className="story__sum">{s.summary}</p>
-      <div className={`story__more${open ? ' is-open' : ''}`} id={id}>
-        <div>
-          <ul>
-            {s.details.map((d) => (
-              <li key={d}>{d}</li>
-            ))}
-          </ul>
-          {s.caseStudy && (
-            <Link href={s.caseStudy} className="story__case" tabIndex={open ? 0 : -1}>
-              Read the full case study →
-            </Link>
-          )}
-        </div>
-      </div>
-      <button type="button" className="story__go" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}>
-        {open ? 'Show less ↑' : 'Read the story ↓'}
-      </button>
-    </article>
-  )
-}
-
-/** "Results for teams.": Sideline figures as rings, then two story cards that expand. */
+/** "Results for teams.": Sideline figures as rings, then the two newest journal posts. */
 export function Stories() {
   return (
     <div className="stories">
@@ -80,8 +47,36 @@ export function Stories() {
           {stats.source} · {stats.region}
         </small>
       </div>
-      {stories.map((s) => (
-        <Story key={s.id} s={s} />
+      {publishedPosts.slice(0, 2).map((p, i) => (
+        <article key={p.slug} className="jcard" data-reveal>
+          <img
+            className="jcard__cover"
+            src={asset(`/images/journal/${p.slug}.webp`)}
+            alt=""
+            width={p.cover.width}
+            height={p.cover.height}
+            loading="lazy"
+          />
+          <p className="tag-row">
+            <span className="tag">{p.tag}</span>
+            {i === 0 && <span className="tag tag--fill">New</span>}
+            <span className="jcard__from mono">From the journal</span>
+          </p>
+          <h3 className="h-display jcard__title">
+            <Link href={`/journal/${p.slug}`} className="jcard__link">
+              {p.title}
+            </Link>
+          </h3>
+          <p className="jcard__desc">{p.description}</p>
+          <p className="jcard__foot" aria-hidden="true">
+            <span className="jcard__btn">
+              Read the post <ArrowUpRight />
+            </span>
+            <span className="mono jcard__meta">
+              {formatPostDate(p.published!)} · {p.readTime}
+            </span>
+          </p>
+        </article>
       ))}
     </div>
   )

@@ -1,3 +1,4 @@
+import AskYasir from '@/components/site/AskYasir'
 import type { Metadata, Viewport } from 'next'
 import { fontVars } from './fonts'
 import { DOMAIN_URL, IS_MIRROR, SITE_URL } from '@/lib/site'
@@ -27,6 +28,8 @@ export const metadata: Metadata = {
   // TODO(yasir): paste the Google Search Console code here if you verify with the HTML tag method.
   // verification: { google: '...' },
 }
+
+const HAS_SERVER = Boolean(process.env.VERCEL) && !IS_MIRROR
 
 export const viewport: Viewport = { themeColor: '#FBFBF9' }
 
@@ -98,6 +101,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <RevealObserver />
+        {/* The assistant needs a server, which only the Vercel build has. */}
+        {HAS_SERVER && <AskYasir />}
       </body>
     </html>
   )
