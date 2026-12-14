@@ -195,8 +195,8 @@
   .ask__launcher, .ask__panel, .ask__msg, .ask__typing i, .ask__mascot { animation: none; }
   .ask__launcher, .ask__launcher svg, .ask__intro button { transition: none; }
 }
-/* On phones the launcher stays small so it does not sit over the page's own buttons. */
+/* On phones the launcher and its robot are smaller, so they cover less of the page. */
 @media (max-width: 600px) {
-  .ask__mascot { display: none; }
+  .ask__mascot { height: 78px; margin: 0 10px -20px 0; }
   .ask__launcher { height: 44px; padding: 0 14px 0 12px; font-size: 14px; }
 }
