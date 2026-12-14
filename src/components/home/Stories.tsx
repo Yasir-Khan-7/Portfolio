@@ -16,7 +16,7 @@ function Ring({ value, children }: { value: number; children: React.ReactNode })
   )
 }
 
-/** "Results for teams.": Sideline figures as rings, then the two newest journal posts. */
+/** "Results for teams.": the Sideline figures as rings. */
 export function Stories() {
   return (
     <div className="stories">
@@ -47,6 +47,14 @@ export function Stories() {
           {stats.source} · {stats.region}
         </small>
       </div>
+    </div>
+  )
+}
+
+/** The two newest journal posts, as cards that open the post. */
+export function JournalCards() {
+  return (
+    <div className="jcards">
       {publishedPosts.slice(0, 2).map((p, i) => (
         <article key={p.slug} className="jcard" data-reveal>
           <img

@@ -7,6 +7,7 @@ import { GithubLogo, InstagramLogo, LinkedinLogo, MailIcon, Socials } from './So
 const homeSections = [
   { href: '/#client-work', label: 'Client work' },
   { href: '/#stories', label: 'Success stories' },
+  { href: '/#journal', label: 'Journal' },
   { href: '/#what-i-do', label: 'What I do' },
   { href: '/#about', label: 'About' },
   { href: '/#testimonials', label: 'Testimonials' },

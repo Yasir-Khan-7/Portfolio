@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { Hero } from '@/components/home/Hero'
 import { Reviews } from '@/components/home/Reviews'
-import { Stories } from '@/components/home/Stories'
+import { JournalCards, Stories } from '@/components/home/Stories'
 import { ClientCards } from '@/components/project-card/ClientCards'
 import { Marquee } from '@/components/site/Marquee'
 import { SectionHead } from '@/components/site/SectionHead'
@@ -59,12 +59,35 @@ export default function HomePage() {
         <Stories />
       </section>
 
+      <section id="journal" className="wrap section section--flush" aria-labelledby="journal-home-title">
+        <SectionHead
+          id="journal-home-title"
+          label="(03) Journal"
+          title={
+            <>
+              Notes from the
+              <br />
+            </>
+          }
+          accent="workbench."
+          aside={
+            <>
+              <p className="muted">Practical write-ups from real builds: MCP servers, agent skills and forward deployed work.</p>
+              <Link href="/journal" className="btn btn--ghost btn--sm">
+                All posts <ArrowUpRight />
+              </Link>
+            </>
+          }
+        />
+        <JournalCards />
+      </section>
+
       <section id="what-i-do" className="dark-section" aria-labelledby="what-i-do-title">
         <div className="wrap section">
           <SectionHead
             id="what-i-do-title"
             onInk
-            label="(03) What I do"
+            label="(04) What I do"
             title={
               <>
                 One engineer,
@@ -96,7 +119,7 @@ export default function HomePage() {
 
       <section id="about" className="wrap section about-teaser" aria-labelledby="about-teaser-title">
         <div data-reveal>
-          <p className="label">(04) About</p>
+          <p className="label">(05) About</p>
           <h2 id="about-teaser-title" className="h-display about-teaser__title">
             {homeAbout.statement[0]}
             <em className="accent-serif">{homeAbout.statement[1]}</em>
@@ -117,13 +140,13 @@ export default function HomePage() {
       </section>
 
       <section id="testimonials" className="wrap section section--flush" aria-labelledby="reviews-title">
-        <SectionHead id="reviews-title" label="(05) Testimonials" title="What people" accent="say." />
+        <SectionHead id="reviews-title" label="(06) Testimonials" title="What people" accent="say." />
         <Reviews />
       </section>
 
       <section className="wrap section-tight" aria-labelledby="home-cta-title">
         <div className="big-cta" data-reveal>
-          <p className="label label--on-ink">(06) Contact</p>
+          <p className="label label--on-ink">(07) Contact</p>
           <h2 id="home-cta-title" className="h-display big-cta__title">
             Got a system that
             <br />
