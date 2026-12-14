@@ -8,8 +8,9 @@ import { asset } from '@/lib/site'
  * says hello for a few seconds, and can be dragged to turn in any direction.
  * The greeting arrives word by word and is also spoken with the browser's own
  * speech voice. Browsers only allow sound after the visitor has clicked or
- * tapped, so the voice plays on load where that is allowed, otherwise on the first click
- * while the greeting is up or on the robot. It is spoken once per visit only.
+ * tapped, so the voice plays on load where that is allowed, otherwise on the visitor's first
+ * tap, click or key press. On its own it speaks once per visit; a click on the
+ * robot always replays it.
  *
  * three.js is loaded only in the browser and only when this component mounts,
  * so it stays out of the first page load. The page keeps scrolling normally:
@@ -147,7 +148,7 @@ export function HeroRobot() {
         let showing = false
         let spoken = false
         let bye = 0
-        // Spoken once per visit, never again: not on scroll, not on later clicks.
+        // Spoken on its own once per visit, never again on scroll. A click on the robot always replays it.
         const heard = () => {
           try {
             return sessionStorage.getItem('robot-hello') === '1'
@@ -155,10 +156,10 @@ export function HeroRobot() {
             return spoken
           }
         }
-        const speak = () => {
+        const speak = (asked = false) => {
           try {
             const voice = window.speechSynthesis
-            if (!voice || spoken || heard()) return
+            if (!voice || (!asked && (spoken || heard()))) return
             voice.cancel()
             const line = new SpeechSynthesisUtterance(GREETING)
             line.lang = 'en-US'
@@ -180,7 +181,7 @@ export function HeroRobot() {
           }
         }
         window.speechSynthesis?.getVoices() // start loading the voice list early
-        const greet = () => {
+        const greet = (asked = false) => {
           showing = true
           setRound((n) => n + 1)
           setHello(true)
@@ -189,9 +190,9 @@ export function HeroRobot() {
             showing = false
             setHello(false)
           }, 5600)
-          speak()
+          speak(asked)
         }
-        // Until the voice has been heard, a click on the robot (not a drag) plays the hello with sound.
+        // A click on the robot (not a drag) plays the hello again, with sound.
         let downX = 0
         let downY = 0
         const down = (e: PointerEvent) => {
@@ -199,18 +200,27 @@ export function HeroRobot() {
           downY = e.clientY
         }
         const click = (e: MouseEvent) => {
-          if (!spoken && !heard() && Math.hypot(e.clientX - downX, e.clientY - downY) < 6) greet()
+          if (Math.hypot(e.clientX - downX, e.clientY - downY) < 6) greet(true)
         }
         canvas.addEventListener('pointerdown', down)
         canvas.addEventListener('click', click)
-        // If the browser held the voice back, the first click during the greeting releases it.
-        const unlock = (e: PointerEvent) => {
-          if (showing && !spoken && e.target !== canvas) speak()
+        // Browsers hold the voice back until the visitor's first tap, click or key press.
+        // That first one, anywhere on the page, releases the hello if the robot is still on screen.
+        const unlock = (e: Event) => {
+          if (spoken || heard()) return stopUnlock()
+          if (e.target === canvas || !visible) return
+          stopUnlock()
+          greet()
         }
-        window.addEventListener('pointerdown', unlock, { once: true })
+        const stopUnlock = () => {
+          window.removeEventListener('pointerup', unlock, true)
+          window.removeEventListener('keydown', unlock, true)
+        }
+        window.addEventListener('pointerup', unlock, true)
+        window.addEventListener('keydown', unlock, true)
 
         setState('ready')
-        sayHello = greet
+        sayHello = () => greet()
         watcher.observe(el)
 
         dispose = () => {
@@ -219,7 +229,7 @@ export function HeroRobot() {
           sizes.disconnect()
           window.clearTimeout(bye)
           window.clearTimeout(hi)
-          window.removeEventListener('pointerdown', unlock)
+          stopUnlock()
           canvas.removeEventListener('pointerdown', down)
           canvas.removeEventListener('click', click)
           window.speechSynthesis?.cancel()
