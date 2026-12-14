@@ -4,17 +4,19 @@ import { useEffect, useRef, useState } from 'react'
 import { asset } from '@/lib/site'
 
 /**
- * The 3D laptop in the hero. Drag to turn it in any direction.
+ * The 3D robot in the hero. It plays the animation that ships with the model,
+ * says hello for a few seconds, and can be dragged to turn in any direction.
  *
  * three.js is loaded only in the browser and only when this component mounts,
  * so it stays out of the first page load. The page keeps scrolling normally:
  * zoom is off, and on touch screens a vertical swipe still scrolls the page.
  *
- * Model: "Laptop Retro" by Roal06r, CC BY 4.0 (credited in the small info tip).
+ * Model: "Cute Home Robot" by Yandrack, CC BY 4.0 (credited in the small info tip).
  */
-export function HeroLaptop() {
+export function HeroRobot() {
   const holder = useRef<HTMLDivElement>(null)
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading')
+  const [hello, setHello] = useState(false)
 
   useEffect(() => {
     const el = holder.current
@@ -36,7 +38,7 @@ export function HeroLaptop() {
         renderer.toneMapping = THREE.ACESFilmicToneMapping
         const canvas = renderer.domElement
         canvas.setAttribute('role', 'img')
-        canvas.setAttribute('aria-label', '3D model of a retro laptop. Drag to rotate it.')
+        canvas.setAttribute('aria-label', 'Animated 3D model of a small friendly robot. Drag to rotate it.')
         el.appendChild(canvas)
 
         const scene = new THREE.Scene()
@@ -58,23 +60,30 @@ export function HeroLaptop() {
         controls.minPolarAngle = 0
         controls.maxPolarAngle = Math.PI
         const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        controls.autoRotate = !calm
-        controls.autoRotateSpeed = 1.1
         // Let a vertical swipe scroll the page on phones; a sideways drag turns the model.
         canvas.style.touchAction = 'pan-y'
 
-        const gltf = await new GLTFLoader().loadAsync(asset('/models/laptop_retro.glb'))
+        const gltf = await new GLTFLoader().loadAsync(asset('/models/cute_home_robot.glb'))
         if (cancelled) return
         const model = gltf.scene
-        const box = new THREE.Box3().setFromObject(model)
+        model.updateMatrixWorld(true)
+        // Precise bounds: the rough ones are far too large for a rigged model.
+        const box = new THREE.Box3().setFromObject(model, true)
         const size = box.getSize(new THREE.Vector3())
         const centre = box.getCenter(new THREE.Vector3())
         model.position.sub(centre) // spin around its own middle
         scene.add(model)
 
-        const radius = size.length() / 2
-        const distance = (radius / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2))) * 0.8
-        camera.position.set(distance * 0.55, distance * 0.38, distance * 0.74)
+        // The animation that comes with the model, on a loop.
+        const mixer = new THREE.AnimationMixer(model)
+        if (!calm) for (const clip of gltf.animations) mixer.clipAction(clip).play()
+        const clock = new THREE.Clock()
+
+        // Frame the robot by its height. The floor plate under it is much wider
+        // than the robot and fades out, so it is left to run off the edges.
+        const radius = size.y * 0.98
+        const distance = radius / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2))
+        camera.position.set(distance * 0.42, distance * 0.3, distance * 0.86)
         camera.near = distance / 50
         camera.far = distance * 10
         controls.target.set(0, 0, 0)
@@ -96,29 +105,30 @@ export function HeroLaptop() {
         let frame = 0
         let visible = true
         const tick = () => {
+          mixer.update(Math.min(clock.getDelta(), 0.1))
           controls.update()
           renderer.render(scene, camera)
           frame = visible ? requestAnimationFrame(tick) : 0
         }
         const watcher = new IntersectionObserver(([entry]) => {
           visible = entry.isIntersecting
-          if (visible && !frame) frame = requestAnimationFrame(tick)
+          if (visible && !frame) {
+            clock.getDelta() // drop the time spent off screen
+            frame = requestAnimationFrame(tick)
+          }
         })
         watcher.observe(el)
 
-        // Once someone takes hold, stop the idle spin for good.
-        const stopSpin = () => {
-          controls.autoRotate = false
-        }
-        controls.addEventListener('start', stopSpin)
-
         setState('ready')
+        setHello(true)
+        const bye = window.setTimeout(() => setHello(false), 5200)
 
         dispose = () => {
           cancelAnimationFrame(frame)
           watcher.disconnect()
           sizes.disconnect()
-          controls.removeEventListener('start', stopSpin)
+          window.clearTimeout(bye)
+          mixer.stopAllAction()
           controls.dispose()
           scene.traverse((o) => {
             const mesh = o as import('three').Mesh
@@ -149,14 +159,16 @@ export function HeroLaptop() {
   return (
     <div className="hero-3d" data-state={state}>
       <div ref={holder} className="hero-3d__stage" />
-      {state === 'ready' && <p className="hero-3d__hint mono">Drag to rotate</p>}
+      <p className="hero-3d__hello" data-show={hello} aria-hidden={!hello}>
+        Hi, welcome! <span>Glad you stopped by.</span>
+      </p>
       <details className="hero-3d__info">
         <summary aria-label="About this 3D model">i</summary>
         <p>
-          <a href="https://sketchfab.com/3d-models/laptop-retro-571e419738a44d2e9221843bd788dc2b" target="_blank" rel="noreferrer">
-            Laptop Retro
+          <a href="https://sketchfab.com/3d-models/cute-home-robot-7b75f204eb3e42b6babd883773e0789d" target="_blank" rel="noreferrer">
+            Cute Home Robot
           </a>{' '}
-          by Roal06r,{' '}
+          by Yandrack,{' '}
           <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
             CC BY 4.0
           </a>

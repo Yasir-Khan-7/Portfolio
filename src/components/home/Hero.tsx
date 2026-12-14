@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { hero } from '@/content/site'
 import { ArrowUpRight } from '@/components/site/icons'
-import { HeroLaptop } from './HeroLaptop'
+import { HeroRobot } from './HeroRobot'
 
 export function Hero() {
   return (
@@ -40,7 +40,7 @@ export function Hero() {
       </div>
 
       <div className="hero__art">
-        <HeroLaptop />
+        <HeroRobot />
       </div>
     </section>
   )
