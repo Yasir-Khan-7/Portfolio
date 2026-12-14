@@ -38,7 +38,7 @@ export function PersonalGrid() {
           return (
             <li key={p.id} className={`pp card--lift tone-${TONES[i % TONES.length]}`}>
               <div className="pp__img">
-                <img src={asset(`/images/covers/${p.image}.webp`)} alt="" width={960} height={600} loading="lazy" decoding="async" />
+                <img src={asset(`/images/covers/${p.image}.webp?v=2`)} alt="" width={960} height={600} loading="lazy" decoding="async" />
                 <span className="pp__shots mono" aria-hidden="true">
                   {n} {n === 1 ? 'shot' : 'shots'} · View
                 </span>
