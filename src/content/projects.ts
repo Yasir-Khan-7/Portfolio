@@ -172,7 +172,7 @@ export const personalProjects: PersonalProject[] = [
       'GoToGenie is an AI-powered platform that helps people find the best places around them using advanced AI and agentic workflows. The system features 5 specialized agents: Intent Agent for understanding user queries, Location Agent for geo-based search, Photos Agent for visual discovery, Curated Output Agent for personalized recommendations, and Knowledge Agent for intelligent insights about nearby locations. Built with Claude and Lovable, it delivers a seamless experience for discovering local gems.',
     category: 'ai-apps',
     image: 'gotogenie',
-    gallery: range(6, (n) => `/images/projects/gotogenie/gotogenie_img${n}.webp`),
+    gallery: range(7, (n) => `/images/projects/gotogenie/gotogenie_img${n}.webp`),
     live: 'https://gotogenie.lovable.app/',
     github: null,
     stack: ['Claude', 'Lovable', 'AI Agents', 'React'],
