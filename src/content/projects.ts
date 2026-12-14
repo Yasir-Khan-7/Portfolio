@@ -159,7 +159,7 @@ export const personalProjects: PersonalProject[] = [
     image: 'iesa',
     gallery: range(7, (n) => `/images/projects/iesa/iesa_${n}.webp`),
     live: 'https://iesa-entry.streamlit.app',
-    github: 'https://github.com/Yasir-Khan-7/Intelligent-Energy-Scenerio-Analaysis',
+    github: 'https://github.com/Yasir-Khan-7/IESA',
     stack: ['Python', 'Machine Learning', 'Streamlit', 'LLM'],
     technologies: ['Python', 'Machine Learning', 'Streamlit', 'MySQL', 'LLM', 'Smol-agents'],
   },
