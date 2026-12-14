@@ -97,6 +97,44 @@
 .hero-3d__stage canvas:active {
   cursor: grabbing;
 }
+/* "?" bubble above the robot: tap it and the robot says hello */
+.hero-3d__ask {
+  position: absolute;
+  left: 50%;
+  top: 7%;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50% 50% 50% 6px;
+  background: var(--ink);
+  color: var(--white);
+  font: 700 22px/1 var(--f-display, inherit);
+  cursor: pointer;
+  box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px) scale(0.6);
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.2, 1.4, 0.4, 1), visibility 0s 0.4s;
+}
+.hero-3d__ask[data-show='true'] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+  animation: ask-bob 2.2s ease-in-out 0.5s infinite;
+}
+.hero-3d__ask:hover { background: #2a2a2a; }
+.hero-3d__ask:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@keyframes ask-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-3d__ask[data-show='true'] { animation: none; }
+}
 /* Greeting bubble: pops in when the robot is ready, leaves after a few seconds */
 .hero-3d__hello {
   position: absolute;

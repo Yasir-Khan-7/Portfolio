@@ -6,11 +6,10 @@ import { asset } from '@/lib/site'
 /**
  * The 3D robot in the hero. It plays the animation that ships with the model,
  * says hello for a few seconds, and can be dragged to turn in any direction.
- * The greeting arrives word by word and is also spoken with the browser's own
- * speech voice. Browsers only allow sound after the visitor has clicked or
- * tapped, so the voice plays on load where that is allowed, otherwise on the visitor's first
- * tap, click or key press. On its own it speaks once per visit; a click on the
- * robot always replays it.
+ * A small "?" bubble sits above the robot; tapping it, or the robot, brings the
+ * greeting in word by word and speaks it with the browser's own speech voice.
+ * Nothing is spoken until the visitor asks: browsers only allow sound after a
+ * tap or click, and an unasked voice would be a nuisance anyway.
  *
  * three.js is loaded only in the browser and only when this component mounts,
  * so it stays out of the first page load. The page keeps scrolling normally:
@@ -36,6 +35,8 @@ export function HeroRobot() {
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading')
   const [hello, setHello] = useState(false)
   const [round, setRound] = useState(0)
+  const [ask, setAsk] = useState(false)
+  const hello_ = useRef(() => {})
 
   useEffect(() => {
     const el = holder.current
@@ -129,15 +130,14 @@ export function HeroRobot() {
           renderer.render(scene, camera)
           frame = visible ? requestAnimationFrame(tick) : 0
         }
-        // The first hello waits until the robot is actually on screen (on phones it sits below the text).
+        // The "?" bubble waits until the robot is actually on screen (on phones it sits below the text).
         let hi = 0
         let greeted = false
-        let sayHello = () => {}
         const watcher = new IntersectionObserver(([entry]) => {
           visible = entry.isIntersecting
           if (entry.intersectionRatio >= 0.5 && !greeted) {
             greeted = true
-            hi = window.setTimeout(() => sayHello(), 500)
+            hi = window.setTimeout(() => setAsk(true), 600)
           }
           if (visible && !frame) {
             clock.getDelta() // drop the time spent off screen
@@ -145,21 +145,12 @@ export function HeroRobot() {
           }
         }, { threshold: [0, 0.5] })
 
-        let showing = false
-        let spoken = false
         let bye = 0
-        // Spoken on its own once per visit, never again on scroll. A click on the robot always replays it.
-        const heard = () => {
-          try {
-            return sessionStorage.getItem('robot-hello') === '1'
-          } catch {
-            return spoken
-          }
-        }
-        const speak = (asked = false) => {
+        // Sound needs a tap or click first, so the hello is only ever spoken when the visitor asks for it.
+        const speak = () => {
           try {
             const voice = window.speechSynthesis
-            if (!voice || (!asked && (spoken || heard()))) return
+            if (!voice) return
             voice.cancel()
             const line = new SpeechSynthesisUtterance(GREETING)
             line.lang = 'en-US'
@@ -167,32 +158,22 @@ export function HeroRobot() {
             if (best) line.voice = best
             line.pitch = 1.08
             line.rate = 0.98
-            line.onstart = () => {
-              spoken = true
-              try {
-                sessionStorage.setItem('robot-hello', '1')
-              } catch {
-                // Private mode: the in-page flag above still holds.
-              }
-            }
             voice.speak(line)
           } catch {
             // No speech support: the written greeting is enough.
           }
         }
         window.speechSynthesis?.getVoices() // start loading the voice list early
-        const greet = (asked = false) => {
-          showing = true
+        const greet = () => {
+          window.clearTimeout(hi)
+          setAsk(false)
           setRound((n) => n + 1)
           setHello(true)
           window.clearTimeout(bye)
-          bye = window.setTimeout(() => {
-            showing = false
-            setHello(false)
-          }, 5600)
-          speak(asked)
+          bye = window.setTimeout(() => setHello(false), 5600)
+          speak()
         }
-        // A click on the robot (not a drag) plays the hello again, with sound.
+        // A click on the robot (not a drag) or on its "?" bubble plays the hello, with sound.
         let downX = 0
         let downY = 0
         const down = (e: PointerEvent) => {
@@ -200,27 +181,12 @@ export function HeroRobot() {
           downY = e.clientY
         }
         const click = (e: MouseEvent) => {
-          if (Math.hypot(e.clientX - downX, e.clientY - downY) < 6) greet(true)
+          if (Math.hypot(e.clientX - downX, e.clientY - downY) < 6) greet()
         }
         canvas.addEventListener('pointerdown', down)
         canvas.addEventListener('click', click)
-        // Browsers hold the voice back until the visitor's first tap, click or key press.
-        // That first one, anywhere on the page, releases the hello if the robot is still on screen.
-        const unlock = (e: Event) => {
-          if (spoken || heard()) return stopUnlock()
-          if (e.target === canvas || !visible) return
-          stopUnlock()
-          greet()
-        }
-        const stopUnlock = () => {
-          window.removeEventListener('pointerup', unlock, true)
-          window.removeEventListener('keydown', unlock, true)
-        }
-        window.addEventListener('pointerup', unlock, true)
-        window.addEventListener('keydown', unlock, true)
-
         setState('ready')
-        sayHello = () => greet()
+        hello_.current = greet
         watcher.observe(el)
 
         dispose = () => {
@@ -229,7 +195,7 @@ export function HeroRobot() {
           sizes.disconnect()
           window.clearTimeout(bye)
           window.clearTimeout(hi)
-          stopUnlock()
+          hello_.current = () => {}
           canvas.removeEventListener('pointerdown', down)
           canvas.removeEventListener('click', click)
           window.speechSynthesis?.cancel()
@@ -264,6 +230,9 @@ export function HeroRobot() {
   return (
     <div className="hero-3d" data-state={state}>
       <div ref={holder} className="hero-3d__stage" />
+      <button type="button" className="hero-3d__ask" data-show={ask} tabIndex={ask ? 0 : -1} aria-hidden={!ask} aria-label="Say hello to the robot" onClick={() => hello_.current()}>
+        ?
+      </button>
       <p key={round} className="hero-3d__hello" data-show={hello} aria-hidden={!hello}>
         <b>Hi,</b> <b>welcome!</b> <span>Glad you stopped by.</span>
       </p>
