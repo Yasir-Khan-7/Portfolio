@@ -18,13 +18,15 @@ export const IS_MIRROR = BASE_PATH !== ''
 
 export function pageMeta(o: { title: string; description: string; path: string; keywords?: string[]; noindex?: boolean }): Metadata {
   const url = `${SITE_URL}${o.path === '/' ? '/' : o.path}`
+  const image = `${SITE_URL}${o.path.startsWith('/learn') ? '/learn' : ''}/opengraph-image`
   return {
     title: o.title,
     description: o.description,
     keywords: o.keywords,
     alternates: { canonical: url },
     ...(o.noindex ? { robots: { index: false, follow: true } } : {}),
-    openGraph: { title: o.title, description: o.description, url, type: 'website', siteName: 'Yasir Khan', locale: 'en_US' },
-    twitter: { card: 'summary_large_image', title: o.title, description: o.description },
+    // A page that sets its own openGraph loses the site-wide share image, so it is named here for every page.
+    openGraph: { title: o.title, description: o.description, url, type: 'website', siteName: 'Yasir Khan', locale: 'en_US', images: [{ url: image, width: 1200, height: 630, alt: o.title }] },
+    twitter: { card: 'summary_large_image', title: o.title, description: o.description, images: [image] },
   }
 }

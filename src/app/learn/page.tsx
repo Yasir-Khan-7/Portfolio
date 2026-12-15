@@ -10,7 +10,7 @@ const DESCRIPTION =
   'Plain explanations of the AI words you keep hearing: AI agent, LLM, MCP, RAG and agent skills. Each one takes about a minute, with a small animation to show how it works.'
 
 export const metadata = pageMeta({
-  title: 'AI in a Minute: AI Agent, LLM, MCP, RAG and Agent Skills Explained',
+  title: 'AI in a Minute: AI Terms Explained Simply',
   description: DESCRIPTION,
   keywords: ['AI terms explained', 'what is an AI agent', 'what is an LLM', 'what is MCP', 'what is RAG', 'agent skills', 'AI glossary'],
   path: LEARN_PATH,

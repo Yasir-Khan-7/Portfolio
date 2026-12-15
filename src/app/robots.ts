@@ -3,10 +3,10 @@ import { SITE_URL } from '@/lib/site'
 
 export const dynamic = 'force-static'
 
-/** Everything is crawlable; the sitemap lists the pages worth indexing. */
+/** Every page is crawlable (the assistant's API is not a page); the sitemap lists the pages worth indexing. */
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [{ userAgent: '*', allow: '/' }],
+    rules: [{ userAgent: '*', allow: '/', disallow: ['/api/'] }],
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,
   }
