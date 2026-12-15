@@ -1,6 +1,7 @@
 import { about, aiTools, brief, career, homeAbout, hero, links, person, processSteps, services, stats, testimonials } from '@/content/site'
 import { categoryLabels, clients, personalProjects } from '@/content/projects'
 import { publishedPosts } from '@/content/journal'
+import { LEARN_NAME, learnTerms } from '@/content/learn'
 
 /**
  * Everything the site says about Yasir, as plain text for the "Ask" assistant.
@@ -28,6 +29,9 @@ export const knowledge: string = [
     .join('\n')}`,
   `WHAT CLIENTS SAID (quote exactly, never paraphrase as a new quote):\n${testimonials.map((t) => `- "${t.quote}" (${t.name}, ${t.role})`).join('\n')}`,
   `JOURNAL POSTS (page ${SITE}/journal):\n${publishedPosts.map((p) => `- ${p.title}: ${p.description} ${SITE}/journal/${p.slug}`).join('\n')}`,
+  `AI TERMS EXPLAINED ("${LEARN_NAME}", page ${SITE}/learn). Use these to answer what a term means:\n${learnTerms
+    .map((t) => `- ${t.name} (${SITE}/learn/${t.slug}): ${t.line} ${t.simple.join(' ')} Example: ${t.example}`)
+    .join('\n')}`,
   `AVAILABILITY: ${plain(brief.intro)}`,
   `CONTACT: contact form at ${SITE}/contact, email ${links.email}, LinkedIn ${links.linkedin}, GitHub ${links.github}.`,
 ].join('\n\n')
