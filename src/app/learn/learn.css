@@ -1,0 +1,1075 @@
+/* =========================================================================
+   /learn: "AI in a Minute". Uses the tokens in globals.css. The one colour
+   added here is lilac, so five terms can each have their own pastel.
+   ========================================================================= */
+.learn {
+  --lilac: #e9e4fb;
+  --l-line: #c9ccd3;
+  --tone: var(--blue-pale);
+}
+.tone-l-lilac {
+  --tone: var(--lilac);
+}
+.tone-l-blue {
+  --tone: var(--blue-pale);
+}
+.tone-l-green {
+  --tone: var(--green);
+}
+.tone-l-yellow {
+  --tone: var(--yellow);
+}
+.tone-l-peach {
+  --tone: var(--peach);
+}
+
+/* ---------- Symbol tile ---------- */
+.l-sym {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--tone);
+  border: 1.5px solid var(--ink);
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.l-sym--lg {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  font-size: 30px;
+}
+
+/* ---------- Term tiles (hub and "explore other terms") ---------- */
+.l-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+.l-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 200px;
+  padding: 18px;
+  border-radius: var(--r-card-sm);
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  transition:
+    transform 0.3s var(--ease),
+    box-shadow 0.3s var(--ease),
+    border-color 0.2s;
+}
+.l-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-float);
+  border-color: var(--ink);
+}
+.l-tile__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+.l-tile__num {
+  font-family: var(--f-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+.l-tile__name {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 21px;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.l-tile__line {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.l-tile__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 10px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.l-tiles--row {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.l-tiles--row .l-tile {
+  min-height: 0;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+}
+.l-tiles--row .l-tile__name {
+  display: block;
+  font-size: 17px;
+}
+.l-tiles--row .l-tile__line {
+  display: block;
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+/* ---------- Hub ---------- */
+.lh-count {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: var(--muted);
+}
+.lh-list {
+  padding-bottom: clamp(24px, 4vw, 48px);
+}
+
+/* ---------- Term page ---------- */
+.lt-hero {
+  padding-bottom: clamp(32px, 5vw, 64px);
+}
+.lt-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--f-mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.lt-crumbs a:hover {
+  color: var(--ink);
+}
+.lt-crumbs [aria-current] {
+  color: var(--ink);
+}
+.lt-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: stretch;
+  margin-top: clamp(24px, 3vw, 40px);
+}
+.lt-id {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.lt-id p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+.lt-title {
+  margin-top: 24px;
+  font-size: clamp(40px, 5vw, 68px);
+  text-wrap: balance;
+}
+.lt-line {
+  margin-top: 18px;
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(20px, 2vw, 26px);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  max-width: 24em;
+}
+.lt-points {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+  max-width: 34em;
+  font-size: 17px;
+}
+.lt-points li {
+  position: relative;
+  padding-left: 22px;
+}
+.lt-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--tone);
+  border: 1.5px solid var(--ink);
+}
+.lt-example {
+  margin-top: 26px;
+  max-width: 34em;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--white);
+  border: 1px solid var(--hairline);
+}
+.lt-example b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+}
+.lt-fig {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-width: 0;
+}
+.lt-stage {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 360px;
+  padding: clamp(18px, 3vw, 36px);
+  border-radius: var(--r-card);
+  border: 1px solid var(--hairline);
+  background-color: var(--white);
+  background-image: radial-gradient(#dcdcd6 1.2px, transparent 1.5px);
+  background-size: 18px 18px;
+  overflow: hidden;
+}
+.lt-fig figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+@media (max-width: 860px) {
+  .lt-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lt-stage {
+    min-height: 300px;
+  }
+}
+
+.lt-block {
+  padding-block: clamp(28px, 4vw, 56px);
+}
+.lt-h2 {
+  font-size: clamp(28px, 3.2vw, 44px);
+  margin-bottom: clamp(18px, 2.4vw, 28px);
+}
+.lt-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+.lt-head a {
+  font-family: var(--f-mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid currentColor;
+}
+
+/* FAQ */
+.lt-faq {
+  max-width: 860px;
+  border-top: 1px solid var(--hairline);
+}
+.lt-faq details {
+  border-bottom: 1px solid var(--hairline);
+}
+.lt-faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(18px, 1.7vw, 21px);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.lt-faq summary::-webkit-details-marker {
+  display: none;
+}
+.lt-faq summary::after {
+  content: '+';
+  flex: none;
+  font-family: var(--f-body);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1;
+  transition: transform 0.2s;
+}
+.lt-faq details[open] summary::after {
+  transform: rotate(45deg);
+}
+.lt-faq details p {
+  padding: 0 0 20px;
+  max-width: 68ch;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* "Where next" strip */
+.lt-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: clamp(22px, 3vw, 32px) clamp(20px, 3vw, 36px);
+  border-radius: var(--r-card);
+  background: var(--tone);
+  border: 1.5px solid var(--ink);
+}
+.lt-next p {
+  flex: 1 1 320px;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(20px, 2vw, 26px);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+/* =========================================================================
+   Figures. Each one is drawn in its finished state; the motion below only
+   runs when the visitor has not asked for reduced motion.
+   ========================================================================= */
+.lf {
+  width: 100%;
+  max-width: 440px;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.lf-node {
+  display: inline-grid;
+  place-items: center;
+  padding: 12px 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
+  background: var(--white);
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  text-align: center;
+  white-space: nowrap;
+}
+.lf-note {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+.lf-step {
+  margin-bottom: 8px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+/* ----- AI agent ----- */
+.lf-agent__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-items: center;
+}
+.lf-agent__track {
+  position: relative;
+  height: 16px;
+  margin-top: 16px;
+}
+.lf-agent__track::before {
+  content: '';
+  position: absolute;
+  left: 16.667%;
+  right: 16.667%;
+  top: 7px;
+  height: 2px;
+  background: var(--l-line);
+}
+.lf-agent__dot {
+  position: absolute;
+  top: 0;
+  left: 16.667%;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 5px var(--tone);
+}
+.lf-agent__back {
+  height: 30px;
+  margin: 6px 16.667% 0;
+  border: 2px dashed var(--l-line);
+  border-top: 0;
+  border-radius: 0 0 18px 18px;
+}
+
+/* ----- LLM ----- */
+.lf-llm__sent {
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: 16px;
+  background: var(--white);
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(19px, 2.2vw, 24px);
+  letter-spacing: -0.02em;
+}
+.lf-llm__w {
+  display: inline-block;
+  padding: 0 6px;
+  margin: 0 -2px;
+  border-radius: 8px;
+  background: var(--tone);
+}
+.lf-llm__sets {
+  display: grid;
+}
+.lf-llm__set {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: 8px;
+}
+.lf-llm__set2 {
+  opacity: 0;
+}
+.lf-llm__set li {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: var(--white);
+}
+.lf-llm__set li.is-win {
+  border-color: var(--ink);
+  background: var(--tone);
+}
+.lf-llm__set li span {
+  font-weight: 500;
+}
+.lf-llm__set li i {
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--ink);
+  transform: scaleX(var(--v));
+  transform-origin: left;
+}
+.lf-llm__set li:not(.is-win) i {
+  background: var(--l-line);
+}
+
+/* ----- MCP ----- */
+.lf-mcp__row {
+  display: grid;
+  grid-template-columns: auto minmax(18px, 1fr) auto minmax(18px, 1fr) auto;
+  align-items: center;
+}
+.lf-mcp__agent {
+  background: var(--lilac);
+}
+.lf-mcp__hub {
+  background: var(--green);
+  font-weight: 700;
+}
+.lf-mcp__wire {
+  position: relative;
+  height: 2px;
+  background: var(--l-line);
+}
+.lf-mcp__wire i {
+  position: absolute;
+  top: -6px;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0;
+}
+.lf-mcp__tools {
+  display: grid;
+  gap: 8px;
+}
+.lf-mcp__tools span {
+  padding: 8px 12px;
+  border: 1px solid var(--ink);
+  border-radius: 10px;
+  background: var(--white);
+  font-size: 14px;
+}
+
+/* ----- RAG ----- */
+.lf-rag__q {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 14px 14px 14px 4px;
+  background: var(--white);
+  font-family: var(--f-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.lf-rag__docs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.lf-rag__doc {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-height: 86px;
+  padding: 10px;
+  border: 1px solid var(--ink);
+  border-radius: 4px 12px 12px 12px;
+  background: var(--white);
+  font-size: 13px;
+  line-height: 1.2;
+}
+.lf-rag__doc b {
+  font-weight: 600;
+  min-height: 2.4em;
+}
+.lf-rag__doc i {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--l-line);
+}
+.lf-rag__doc i:last-child {
+  width: 60%;
+}
+.lf-rag__d2 {
+  background: var(--green);
+}
+.lf-rag__a {
+  padding: 10px 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 14px 14px 4px 14px;
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 500;
+}
+.lf-rag__a mark {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--green);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* ----- Agent skill ----- */
+.lf-skill__card {
+  max-width: 380px;
+  margin-inline: auto;
+  border: 1.5px solid var(--ink);
+  border-radius: 16px;
+  background: var(--white);
+  overflow: hidden;
+  font-size: 14px;
+}
+.lf-skill__file {
+  padding: 10px 14px;
+  background: var(--peach);
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--f-mono);
+  font-size: 13px;
+}
+.lf-skill__head {
+  padding: 12px 14px;
+  border-bottom: 1px dashed var(--l-line);
+}
+.lf-skill__head span {
+  color: var(--muted);
+}
+.lf-skill__steps {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+}
+
+@media (min-width: 861px) {
+  .lf-agent .lf-node,
+  .lf-mcp .lf-node {
+    padding: 14px 18px;
+    font-size: 17px;
+  }
+  .lf-mcp__tools span {
+    padding: 10px 16px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 420px) {
+  .lf-node {
+    padding: 10px 9px;
+    font-size: 14px;
+  }
+  .lf-mcp__tools span {
+    padding: 7px 9px;
+    font-size: 13px;
+  }
+  .lf-rag__doc {
+    padding: 8px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .l-tile:hover {
+    transform: none;
+  }
+  /* Without motion the sentence stops after the first predicted word. */
+  .lf-llm__w2 {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* AI agent: the dot visits each box in turn, then goes round again. */
+  .lf-agent__dot {
+    animation: lf-agent-dot 6s var(--ease) infinite;
+  }
+  .lf-agent__n1 {
+    animation: lf-agent-1 6s infinite;
+  }
+  .lf-agent__n2 {
+    animation: lf-agent-2 6s infinite;
+  }
+  .lf-agent__n3 {
+    animation: lf-agent-3 6s infinite;
+  }
+  @keyframes lf-agent-dot {
+    0%,
+    10% {
+      left: 16.667%;
+    }
+    30%,
+    42% {
+      left: 50%;
+    }
+    62%,
+    76% {
+      left: 83.333%;
+      opacity: 1;
+    }
+    /* Fade out at "Check" and back in at "Goal": the dashed line is the way round. */
+    83% {
+      left: 83.333%;
+      opacity: 0;
+    }
+    84% {
+      left: 16.667%;
+      opacity: 0;
+    }
+    93%,
+    100% {
+      left: 16.667%;
+      opacity: 1;
+    }
+  }
+  @keyframes lf-agent-1 {
+    0%,
+    12% {
+      background: var(--tone);
+    }
+    16%,
+    100% {
+      background: var(--white);
+    }
+  }
+  @keyframes lf-agent-2 {
+    0%,
+    27%,
+    48%,
+    100% {
+      background: var(--white);
+    }
+    30%,
+    44% {
+      background: var(--tone);
+    }
+  }
+  @keyframes lf-agent-3 {
+    0%,
+    59%,
+    80%,
+    100% {
+      background: var(--white);
+    }
+    62%,
+    76% {
+      background: var(--tone);
+    }
+  }
+
+  /* LLM: score three options, the winner joins the sentence, then once more. */
+  .lf-llm__set1 {
+    animation: lf-llm-set1 10s infinite;
+  }
+  .lf-llm__set2 {
+    animation: lf-llm-set2 10s infinite;
+  }
+  .lf-llm__set1 li i {
+    animation: lf-llm-bar1 10s var(--ease) infinite;
+  }
+  .lf-llm__set2 li i {
+    animation: lf-llm-bar2 10s var(--ease) infinite;
+  }
+  .lf-llm__set1 li.is-win {
+    animation: lf-llm-win1 10s infinite;
+  }
+  .lf-llm__set2 li.is-win {
+    animation: lf-llm-win2 10s infinite;
+  }
+  .lf-llm__w1 {
+    animation: lf-llm-w1 10s var(--ease) infinite;
+  }
+  .lf-llm__w2 {
+    animation: lf-llm-w2 10s var(--ease) infinite;
+  }
+  @keyframes lf-llm-set1 {
+    0% {
+      opacity: 0;
+    }
+    4%,
+    37% {
+      opacity: 1;
+    }
+    42%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes lf-llm-set2 {
+    0%,
+    43% {
+      opacity: 0;
+    }
+    47%,
+    92% {
+      opacity: 1;
+    }
+    97%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes lf-llm-bar1 {
+    0%,
+    5% {
+      transform: scaleX(0);
+    }
+    16%,
+    100% {
+      transform: scaleX(var(--v));
+    }
+  }
+  @keyframes lf-llm-bar2 {
+    0%,
+    48% {
+      transform: scaleX(0);
+    }
+    59%,
+    100% {
+      transform: scaleX(var(--v));
+    }
+  }
+  @keyframes lf-llm-win1 {
+    0%,
+    19% {
+      background: var(--white);
+      border-color: var(--hairline);
+    }
+    23%,
+    100% {
+      background: var(--tone);
+      border-color: var(--ink);
+    }
+  }
+  @keyframes lf-llm-win2 {
+    0%,
+    62% {
+      background: var(--white);
+      border-color: var(--hairline);
+    }
+    66%,
+    100% {
+      background: var(--tone);
+      border-color: var(--ink);
+    }
+  }
+  @keyframes lf-llm-w1 {
+    0%,
+    27% {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    33%,
+    93% {
+      opacity: 1;
+      transform: none;
+    }
+    98%,
+    100% {
+      opacity: 0;
+      transform: none;
+    }
+  }
+  @keyframes lf-llm-w2 {
+    0%,
+    70% {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    76%,
+    93% {
+      opacity: 1;
+      transform: none;
+    }
+    98%,
+    100% {
+      opacity: 0;
+      transform: none;
+    }
+  }
+
+  /* MCP: a request crosses to MCP, then on to one tool; a different tool each time. */
+  .lf-mcp__wire i {
+    animation: lf-mcp-wire 2.6s linear infinite;
+  }
+  .lf-mcp__wire--2 i {
+    animation-delay: 1.3s;
+  }
+  .lf-mcp__tools span:nth-child(1) {
+    animation: lf-mcp-tool1 7.8s infinite;
+  }
+  .lf-mcp__tools span:nth-child(2) {
+    animation: lf-mcp-tool2 7.8s infinite;
+  }
+  .lf-mcp__tools span:nth-child(3) {
+    animation: lf-mcp-tool3 7.8s infinite;
+  }
+  @keyframes lf-mcp-wire {
+    0% {
+      left: 0;
+      opacity: 0;
+    }
+    8% {
+      opacity: 1;
+    }
+    42% {
+      opacity: 1;
+    }
+    50%,
+    100% {
+      left: 100%;
+      opacity: 0;
+    }
+  }
+  @keyframes lf-mcp-tool1 {
+    0%,
+    29%,
+    41%,
+    100% {
+      background: var(--white);
+    }
+    32%,
+    38% {
+      background: var(--green);
+    }
+  }
+  @keyframes lf-mcp-tool2 {
+    0%,
+    62%,
+    74%,
+    100% {
+      background: var(--white);
+    }
+    65%,
+    71% {
+      background: var(--green);
+    }
+  }
+  @keyframes lf-mcp-tool3 {
+    0%,
+    4% {
+      background: var(--green);
+    }
+    8%,
+    95% {
+      background: var(--white);
+    }
+    98%,
+    100% {
+      background: var(--green);
+    }
+  }
+
+  /* RAG: each document is checked, one matches, the answer is written from it. */
+  .lf-rag__d1 {
+    animation: lf-rag-d1 9s infinite;
+  }
+  .lf-rag__d2 {
+    animation: lf-rag-d2 9s infinite;
+  }
+  .lf-rag__d3 {
+    animation: lf-rag-d3 9s infinite;
+  }
+  .lf-rag__a {
+    animation: lf-rag-a 9s var(--ease) infinite;
+  }
+  @keyframes lf-rag-d1 {
+    0%,
+    6%,
+    20%,
+    44% {
+      background: var(--white);
+      transform: none;
+      opacity: 1;
+    }
+    9%,
+    17% {
+      background: var(--yellow);
+      transform: translateY(-4px);
+      opacity: 1;
+    }
+    48%,
+    94% {
+      background: var(--white);
+      transform: none;
+      opacity: 0.4;
+    }
+    100% {
+      background: var(--white);
+      transform: none;
+      opacity: 1;
+    }
+  }
+  @keyframes lf-rag-d3 {
+    0%,
+    30%,
+    44% {
+      background: var(--white);
+      transform: none;
+      opacity: 1;
+    }
+    33%,
+    41% {
+      background: var(--yellow);
+      transform: translateY(-4px);
+      opacity: 1;
+    }
+    48%,
+    94% {
+      background: var(--white);
+      transform: none;
+      opacity: 0.4;
+    }
+    100% {
+      background: var(--white);
+      transform: none;
+      opacity: 1;
+    }
+  }
+  @keyframes lf-rag-d2 {
+    0%,
+    18%,
+    32%,
+    44% {
+      background: var(--white);
+      transform: none;
+    }
+    21%,
+    29% {
+      background: var(--yellow);
+      transform: translateY(-4px);
+    }
+    48%,
+    94% {
+      background: var(--green);
+      transform: translateY(-4px);
+    }
+    100% {
+      background: var(--white);
+      transform: none;
+    }
+  }
+  @keyframes lf-rag-a {
+    0%,
+    54% {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    60%,
+    94% {
+      opacity: 1;
+      transform: none;
+    }
+    100% {
+      opacity: 0;
+      transform: none;
+    }
+  }
+
+  /* Agent skill: the steps arrive one after another. */
+  .lf-skill__steps li {
+    animation: lf-skill-step 6s infinite both;
+  }
+  .lf-skill__steps li:nth-child(2) {
+    animation-delay: 0.5s;
+  }
+  .lf-skill__steps li:nth-child(3) {
+    animation-delay: 1s;
+  }
+  .lf-skill__steps li:nth-child(4) {
+    animation-delay: 1.5s;
+  }
+  @keyframes lf-skill-step {
+    0%,
+    12% {
+      opacity: 0.18;
+      transform: translateX(-6px);
+    }
+    22%,
+    66% {
+      opacity: 1;
+      transform: none;
+    }
+    76%,
+    100% {
+      opacity: 0.18;
+      transform: translateX(-6px);
+    }
+  }
+}
+
+.lh-cta-note {
+  margin: 14px 0 0;
+  max-width: 44ch;
+  color: var(--on-ink-2);
+}
