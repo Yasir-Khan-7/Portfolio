@@ -222,6 +222,186 @@ export const learnTerms: LearnTerm[] = [
     },
     published: '2026-12-16',
   },
+  {
+    slug: 'hallucination',
+    sym: 'Ha',
+    name: 'Hallucination',
+    cat: 'AI basics',
+    tone: 'green',
+    title: 'What is an AI hallucination?',
+    line: 'When AI gives a wrong answer and sounds sure of it.',
+    simple: [
+      'A model writes what sounds likely. It does not check whether it is true.',
+      'So it can invent a name, a number or a source that does not exist.',
+      'The tone is the same either way, so you cannot spot it by how confident it sounds.',
+    ],
+    example: 'Ask for a source and it may give you a title, a year and a page number for a report nobody wrote.',
+    caption: 'It sounds certain. Only a check against a real source shows that it is wrong.',
+    faq: [
+      {
+        q: 'Why do AI models hallucinate?',
+        a: 'They are trained to write text that is likely to come next, not to look facts up. When a model does not know something, a made-up answer can look just as likely to it as a true one.',
+      },
+      {
+        q: 'How do you reduce hallucinations?',
+        a: 'Give the model the right documents to answer from, ask it to show its source, allow it to say "I do not know", and test it on questions where you already know the answer.',
+      },
+      {
+        q: 'Can hallucinations be removed completely?',
+        a: 'Not with the models we have today. You can make them rarer and easier to catch, so for anything important a person should still check the answer.',
+      },
+    ],
+    metaTitle: 'What Is an AI Hallucination? A One Minute Explanation',
+    description:
+      'An AI hallucination is a wrong answer that sounds sure of itself. See why models make things up and how to reduce it, explained in one minute with a small animation.',
+    keywords: ['what is an AI hallucination', 'AI hallucination', 'LLM hallucination', 'why does AI make things up', 'how to reduce AI hallucinations', 'AI wrong answers'],
+    next: { lead: 'Want AI answers your team can check?', ...CONTACT },
+    published: '2026-12-17',
+  },
+  {
+    slug: 'context-window',
+    sym: 'Cw',
+    name: 'Context window',
+    cat: 'AI basics',
+    tone: 'peach',
+    title: 'What is a context window?',
+    line: 'How much text a model can look at in one go.',
+    simple: [
+      'It holds everything the model can see right now: your messages, your files and its own replies.',
+      'The size is counted in tokens, which are small pieces of words.',
+      'When it fills up, something has to go. Many chat apps drop or shorten the oldest messages.',
+    ],
+    example: 'You say your name at the start of a very long chat. Later it asks who you are, because that message no longer fits.',
+    caption: 'A new message comes in, the oldest one slides out of view.',
+    faq: [
+      {
+        q: 'What is a token?',
+        a: 'A small piece of text: a short word, part of a longer word, or a punctuation mark. In English, one token is about three quarters of a word on average.',
+      },
+      {
+        q: 'Is the context window the same as memory?',
+        a: 'No. The context window is only what the model can see right now. When an app remembers you between chats, it has saved some notes and puts them back into the window.',
+      },
+      {
+        q: 'Is a bigger context window always better?',
+        a: 'Not always. More text costs more and takes longer to read, and a model can miss a detail buried in the middle. Giving it the right few pages often works better than giving it everything.',
+      },
+    ],
+    metaTitle: 'What Is a Context Window? Explained in One Minute',
+    description:
+      'A context window is how much text an AI model can look at in one go, counted in tokens. See why long chats forget the start, explained in one minute with a small animation.',
+    keywords: ['what is a context window', 'context window', 'LLM context window', 'what is a token in AI', 'why does AI forget', 'context window vs memory'],
+    next: { lead: 'Working with long documents and AI?', ...CONTACT },
+    published: '2026-12-17',
+  },
+  {
+    slug: 'embeddings',
+    sym: 'Em',
+    name: 'Embeddings',
+    cat: 'AI basics',
+    tone: 'lilac',
+    title: 'What are embeddings?',
+    line: 'Text turned into numbers, so AI can compare meaning.',
+    simple: [
+      'An embedding is a long list of numbers that stands for a piece of text.',
+      'Texts with a similar meaning get similar numbers, so they sit close together.',
+      'That lets a search find the right page even when it uses different words.',
+    ],
+    example: 'Search for "car" and it also finds "vehicle", although the two words share almost no letters.',
+    caption: 'Similar meanings move close together. A real map has hundreds of directions, not two.',
+    faq: [
+      {
+        q: 'What are embeddings used for?',
+        a: 'Search by meaning, finding similar items, grouping feedback by topic, and recommendations. Many RAG systems use them to find the right documents.',
+      },
+      {
+        q: 'What is a vector database?',
+        a: 'A database built to store embeddings and quickly find the ones closest to your question. "Vector" is just the word for a list of numbers.',
+      },
+      {
+        q: 'Are embeddings the same as keyword search?',
+        a: 'No. Keyword search looks for the same words. Embeddings look for a similar meaning. Keywords are still better for exact things like an order number, so many systems use both.',
+      },
+    ],
+    metaTitle: 'What Are Embeddings? Search by Meaning in One Minute',
+    description:
+      'Embeddings turn text into numbers so AI can compare meaning. See why "car" lands next to "vehicle" and how search uses it, explained in one minute with a small animation.',
+    keywords: ['what are embeddings', 'embeddings explained', 'text embeddings', 'vector embeddings', 'semantic search', 'what is a vector database'],
+    next: { lead: 'Want search that understands meaning?', ...CONTACT },
+    published: '2026-12-17',
+  },
+  {
+    slug: 'fine-tuning',
+    sym: 'Ft',
+    name: 'Fine-tuning',
+    cat: 'Training',
+    tone: 'blue',
+    title: 'What is fine-tuning?',
+    line: 'Extra training that teaches a model your way of working.',
+    simple: [
+      'You start with a model that is already trained, not from zero.',
+      'You show it many examples of a question and the answer you would want.',
+      'Its inner settings shift a little, so it answers in that style by itself.',
+    ],
+    example: 'Train it on your best support replies, and new replies come out in the same tone and format.',
+    caption: 'Same question, before and after it has studied your examples.',
+    faq: [
+      {
+        q: 'What is the difference between fine-tuning and RAG?',
+        a: 'Fine-tuning changes how a model behaves: its tone, its format, how it does one task. RAG changes what it can read: it hands over the right documents at the moment of the question. For facts that change, use RAG.',
+      },
+      {
+        q: 'Do I need fine-tuning?',
+        a: 'Usually not as a first step. Try clear instructions, a few examples in the prompt, and RAG first. Fine-tune when those still do not give you a steady result.',
+      },
+      {
+        q: 'How many examples does fine-tuning need?',
+        a: 'It depends on the job. Some narrow tasks improve with a hundred or so good examples, harder ones need thousands. Clean, consistent examples matter more than a big pile of mixed ones.',
+      },
+    ],
+    metaTitle: 'What Is Fine-Tuning? Fine-Tuning vs RAG in One Minute',
+    description:
+      'Fine-tuning is extra training that teaches a ready-made AI model your way of doing a job. See how it works and when to use RAG instead, in one minute with a small animation.',
+    keywords: ['what is fine-tuning', 'fine-tuning explained', 'LLM fine-tuning', 'fine-tuning vs RAG', 'when to fine-tune a model', 'train AI on your own data'],
+    next: { lead: 'Not sure if you need fine-tuning or RAG?', ...CONTACT },
+    published: '2026-12-17',
+  },
+  {
+    slug: 'evals',
+    sym: 'Ev',
+    name: 'Evals',
+    cat: 'Testing',
+    tone: 'yellow',
+    title: 'What are AI evals?',
+    line: 'Tests that show whether an AI really does its job.',
+    simple: [
+      'Evals is short for evaluations.',
+      'You write a set of test questions and decide what a good answer looks like.',
+      'Run the same set after every change, and you can see if the AI got better or worse.',
+    ],
+    example: 'Ask a support bot the same 50 customer questions before and after you change its instructions, then compare the scores.',
+    caption: 'Each answer is checked and marked. The failed ones show you what to fix.',
+    faq: [
+      {
+        q: 'Why not just try the AI a few times?',
+        a: 'A few good answers can hide the bad ones, and the same question can get a different answer next time. A fixed set of tests shows the full picture, and you can repeat it.',
+      },
+      {
+        q: 'Who marks the answers?',
+        a: 'It depends on the question. Plain code can check an exact answer, such as a date or a price. For open answers, a person marks them, or a second model does it by written rules and a person checks some of its marks.',
+      },
+      {
+        q: 'How many test questions do I need?',
+        a: 'Start small. Twenty or thirty real questions, including the ones that went wrong before, already teach you a lot. Add a new one each time you find a mistake.',
+      },
+    ],
+    metaTitle: 'What Are AI Evals? Testing AI in One Minute',
+    description:
+      'Evals are tests that show whether an AI really does its job: set questions, marked answers and a score you can compare. Explained in one minute with a small animation.',
+    keywords: ['what are AI evals', 'AI evals', 'LLM evals', 'LLM evaluation', 'how to test an AI agent', 'AI testing explained'],
+    next: { lead: 'Want to know if your AI really works?', ...CONTACT },
+    published: '2026-12-17',
+  },
 ]
 
 export const getTerm = (slug: string) => learnTerms.find((t) => t.slug === slug)!

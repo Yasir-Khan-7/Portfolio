@@ -7,12 +7,12 @@ import { pageMeta, SITE_URL } from '@/lib/site'
 import './learn.css'
 
 const DESCRIPTION =
-  'Plain explanations of the AI words you keep hearing: AI agent, LLM, MCP, RAG and agent skills. Each one takes about a minute, with a small animation to show how it works.'
+  'Plain explanations of the AI words you keep hearing: AI agent, LLM, MCP, RAG, hallucination, embeddings, evals and more. Each one takes about a minute, with a small animation to show how it works.'
 
 export const metadata = pageMeta({
   title: 'AI in a Minute: AI Terms Explained Simply',
   description: DESCRIPTION,
-  keywords: ['AI terms explained', 'what is an AI agent', 'what is an LLM', 'what is MCP', 'what is RAG', 'agent skills', 'AI glossary'],
+  keywords: ['AI terms explained', 'what is an AI agent', 'what is an LLM', 'what is MCP', 'what is RAG', 'agent skills', 'AI hallucination', 'context window', 'embeddings', 'fine-tuning', 'AI evals', 'AI glossary'],
   path: LEARN_PATH,
 })
 

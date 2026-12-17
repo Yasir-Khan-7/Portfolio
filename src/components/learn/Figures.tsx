@@ -148,12 +148,152 @@ function SkillFigure() {
   )
 }
 
+/** A confident answer, then a check that finds nothing behind it. */
+function HallucinationFigure() {
+  return (
+    <div className="lf lf-ha">
+      <p className="lf-step">1. Question</p>
+      <p className="lf-ha__q">Where did you read that?</p>
+      <p className="lf-step">2. The AI answers</p>
+      <div className="lf-ha__a">
+        <p>The Big Sleep Report, 2019, page 42.</p>
+        <p className="lf-ha__sure">
+          <span>Sounds sure</span>
+          <b>
+            <i />
+          </b>
+        </p>
+      </div>
+      <p className="lf-step">3. Check it</p>
+      <p className="lf-ha__check">
+        <span>✕</span> No such report exists
+      </p>
+    </div>
+  )
+}
+
+/** Four messages fit. The fifth pushes the first, the one with the name, out of view. */
+function ContextFigure() {
+  return (
+    <div className="lf lf-cw">
+      <div className="lf-cw__view">
+        <ul className="lf-cw__list">
+          <li>My name is Sara</li>
+          <li>Plan a trip to Hunza</li>
+          <li>Make it three days</li>
+          <li>Add a boat ride</li>
+          <li>What is my name?</li>
+        </ul>
+        <div className="lf-cw__frame">
+          <span>Context window</span>
+        </div>
+      </div>
+      <p className="lf-cw__a">I can&apos;t see your name in this chat.</p>
+      <p className="lf-note">the first message no longer fits</p>
+    </div>
+  )
+}
+
+/** Six words start mixed up and settle into two groups. --x and --y are where each one starts from. */
+function EmbeddingsFigure() {
+  const words: [string, string, number, number][] = [
+    ['car', 'v1', 150, 96],
+    ['vehicle', 'v2', 60, 150],
+    ['truck', 'v3', 24, 100],
+    ['banana', 'f1', -110, -92],
+    ['mango', 'f2', -20, -110],
+    ['apple', 'f3', -128, -66],
+  ]
+  return (
+    <div className="lf lf-em">
+      <p className="lf-em__num">
+        <b>car</b> <span>becomes</span> <code>0.82, 0.11, 0.47 ...</code>
+      </p>
+      <div className="lf-em__map">
+        <span className="lf-em__ring lf-em__ring--v" />
+        <span className="lf-em__ring lf-em__ring--f" />
+        {words.map(([word, pos, x, y]) => (
+          <span key={word} className={`lf-em__w lf-em__${pos}`} style={{ '--x': `${x}px`, '--y': `${y}px` } as CSSProperties}>
+            {word}
+          </span>
+        ))}
+      </div>
+      <p className="lf-note">close together means similar in meaning</p>
+    </div>
+  )
+}
+
+/** Examples go into the model; the same request then gets a different answer. */
+function FineTuningFigure() {
+  return (
+    <div className="lf lf-ft">
+      <div className="lf-ft__row">
+        <div className="lf-ft__ex">
+          <span>Example 1</span>
+          <span>Example 2</span>
+          <span>Example 3</span>
+        </div>
+        <span className="lf-ft__wire">
+          <i />
+        </span>
+        <div className="lf-ft__model">
+          <i />
+          <b>Model</b>
+        </div>
+      </div>
+      <p className="lf-step">Tell them the order is late</p>
+      <p className="lf-ft__out lf-ft__out--before">
+        <b>Before</b> <span>Your order is delayed.</span>
+      </p>
+      <p className="lf-ft__out lf-ft__out--after">
+        <b>After</b> <span>Hi Sara, sorry! Your order is running late.</span>
+      </p>
+    </div>
+  )
+}
+
+/** Four answers pass under the checker one by one, then the score. */
+function EvalsFigure() {
+  const tests: [string, boolean][] = [
+    ['Refund', true],
+    ['Price', true],
+    ['Hours', false],
+    ['Stock', true],
+  ]
+  return (
+    <div className="lf lf-ev">
+      <p className="lf-step">Test answers</p>
+      <div className="lf-ev__belt">
+        <ul className="lf-ev__track">
+          {tests.map(([name, ok]) => (
+            <li key={name} className={ok ? 'is-ok' : 'is-bad'}>
+              <span>{name}</span>
+              <b>{ok ? '✓' : '✕'}</b>
+            </li>
+          ))}
+        </ul>
+        <span className="lf-ev__check" />
+      </div>
+      <div className="lf-ev__score">
+        <span>Score</span>
+        <b>3 of 4 passed</b>
+      </div>
+      <p className="lf-note">fix what failed, then run the same tests again</p>
+    </div>
+  )
+}
+
 const FIGURES: Record<string, () => React.JSX.Element> = {
   'ai-agent': AgentFigure,
   llm: LlmFigure,
   mcp: McpFigure,
   rag: RagFigure,
   'agent-skills': SkillFigure,
+  hallucination: HallucinationFigure,
+  'context-window': ContextFigure,
+  embeddings: EmbeddingsFigure,
+  'fine-tuning': FineTuningFigure,
+  evals: EvalsFigure,
 }
 
 export function TermFigure({ slug }: { slug: string }) {

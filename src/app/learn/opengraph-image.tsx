@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og'
 import { learnTerms } from '@/content/learn'
 
 export const dynamic = 'force-static'
-export const alt = 'AI in a Minute: AI agent, LLM, MCP, RAG and agent skills explained by Yasir Khan.'
+export const alt = 'AI in a Minute: AI agent, LLM, MCP, RAG and other AI terms explained by Yasir Khan.'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -21,11 +21,11 @@ export default function OgImage() {
           <span>AI in a</span>
           <span style={{ color: '#2E86C1' }}>minute.</span>
         </div>
-        <div style={{ display: 'flex', gap: 18 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
           {learnTerms.map((t) => (
             <div
               key={t.slug}
-              style={{ display: 'flex', alignItems: 'center', padding: '14px 24px', borderRadius: 20, border: '3px solid #0A0A0A', background: TONES[t.tone], fontSize: 30, fontWeight: 700 }}
+              style={{ display: 'flex', alignItems: 'center', padding: '11px 22px', borderRadius: 18, border: '3px solid #0A0A0A', background: TONES[t.tone], fontSize: 30, fontWeight: 700 }}
             >
               {t.name}
             </div>
